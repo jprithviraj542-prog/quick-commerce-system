@@ -11,6 +11,8 @@ class Customer(Base):
     customer_name = Column(String, nullable=False)
     age = Column(Integer)
     email = Column(String, unique=True)
+    password_hash = Column(String)
+    role = Column(String, nullable=False, default="customer")
 
 
 class Product(Base):

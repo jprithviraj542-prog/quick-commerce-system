@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Commerce</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
+  header { background: #0c831f; color: #fff; padding: 14px 20px; display: flex;
+           justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  header h1 { margin: 0; font-size: 22px; }
+  .login input { padding: 7px; border: none; border-radius: 4px; margin-right: 4px; }
+  button { background: #0c831f; color: #fff; border: none; padding: 8px 14px;
+           border-radius: 4px; cursor: pointer; font-size: 14px; }
+  button.light { background: #fff; color: #0c831f; }
+  button.red { background: #d93025; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  #msg { padding: 10px 20px; font-size: 14px; display: none; }
+  #msg.ok { background: #e6f4ea; color: #137333; display: block; }
+  #msg.err { background: #fce8e6; color: #c5221f; display: block; }
+  main { display: flex; gap: 20px; padding: 20px; flex-wrap: wrap; }
+  .left { flex: 2; min-width: 300px; }
+  .right { flex: 1; min-width: 260px; }
+  .card { background: #fff; border-radius: 8px; padding: 14px; margin-bottom: 12px;
+          box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .product { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .product b { font-size: 16px; }
+  .muted { color: #666; font-size: 13px; }
+  .search { display: flex; gap: 8px; margin-bottom: 12px; }
+  .search input { flex: 1; padding: 9px; border: 1px solid #ccc; border-radius: 4px; }
+  .qty { width: 55px; padding: 6px; }
+  .pager { display: flex; gap: 10px; align-items: center; }
+  .row { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Quick Commerce</h1>
+  <div class="login">
+    <span id="loggedOut">
+      <input id="email" type="email" placeholder="Email" value="test@example.com">
+      <input id="password" type="password" placeholder="Password">
+      <button class="light" id="loginBtn">Login</button>
+    </span>
+    <span id="loggedIn" style="display:none">
+      <span id="who"></span>
+      <button class="light" id="logoutBtn">Logout</button>
+    </span>
+  </div>
+</header>
+
+<div id="msg"></div>
+
+<main>
+  <section class="left">
+    <div class="search">
+      <input id="q" placeholder="Search products (name starts with...)">
+      <button id="searchBtn">Search</button>
+      <button class="light" id="clearBtn" style="border:1px solid #0c831f">Clear</button>
+    </div>
+    <div id="products"></div>
+    <div class="pager">
+      <button id="prevBtn">Prev</button>
+      <span id="pageNo">Page 1</span>
+      <button id="nextBtn">Next</button>
+    </div>
+  </section>
+
+  <aside class="right">
+    <div class="card">
+      <h3>Cart</h3>
+      <div id="cart"></div>
+      <button id="orderBtn" style="margin-top:10px;width:100%">Place order</button>
+    </div>
+    <div class="card">
+      <h3>My orders</h3>
+      <button id="ordersBtn" class="light" style="border:1px solid #0c831f">Load my orders</button>
+      <div id="orders" style="margin-top:10px"></div>
+    </div>
+  </aside>
+</main>
+
+<script>
+  const PAGE_SIZE = 12;
+  let token = "";
+  let page = 1;
+  let cart = [];            // list of {product_id, name, quantity}
+
+  try { token = sessionStorage.getItem("token") || ""; } catch (e) {}
+
+  const $ = (id) => document.getElementById(id);
+
+  function show(text, ok) {
+    const box = $("msg");
+    box.textContent = text;
+    box.className = ok ? "ok" : "err";
+  }
+
+  // One helper for every API call
+  async function call(path, options) {
+    options = options || {};
+    const headers = { "Content-Type": "application/json" };
+    if (token) headers["Authorization"] = "Bearer " + token;
+    const res = await fetch(path, Object.assign({}, options, { headers: headers }));
+    let data = null;
+    try { data = await res.json(); } catch (e) {}
+    if (!res.ok) {
+      let detail = data && data.detail ? data.detail : res.statusText;
+      if (typeof detail !== "string") detail = JSON.stringify(detail);
+      throw new Error(res.status + ": " + detail);
+    }
+    return data;
+  }
+
+  // ---------- Login ----------
+  function updateLoginUI() {
+    $("loggedOut").style.display = token ? "none" : "inline";
+    $("loggedIn").style.display = token ? "inline" : "none";
+    $("who").textContent = token ? "Logged in  " : "";
+  }
+
+  async function login() {
+    try {
+      const data = await call("/login", {
+        method: "POST",
+        body: JSON.stringify({ email: $("email").value.trim(), password: $("password").value })
+      });
+      token = data.access_token;
+      try { sessionStorage.setItem("token", token); } catch (e) {}
+      $("password").value = "";
+      updateLoginUI();
+      show("Login successful", true);
+    } catch (e) { show(e.message, false); }
+  }
+
+  function logout() {
+    token = "";
+    try { sessionStorage.removeItem("token"); } catch (e) {}
+    updateLoginUI();
+    $("orders").textContent = "";
+    show("Logged out", true);
+  }
+
+  // ---------- Products ----------
+  async function loadProducts() {
+    const q = $("q").value.trim();
+    const path = q
+      ? "/products/search?q=" + encodeURIComponent(q) + "&page=" + page + "&limit=" + PAGE_SIZE
+      : "/products?page=" + page + "&limit=" + PAGE_SIZE;
+    try {
+      const list = await call(path);
+      const box = $("products");
+      box.textContent = "";
+      if (list.length === 0) {
+        box.textContent = "No products found.";
+      }
+      list.forEach(function (p) {
+        const card = document.createElement("div");
+        card.className = "card product";
+
+        const info = document.createElement("div");
+        const name = document.createElement("b");
+        name.textContent = p.product_name;
+        const meta = document.createElement("div");
+        meta.className = "muted";
+        meta.textContent = (p.category || "") + "  |  Rs " + p.price + "  |  Stock: " + p.stock;
+        info.appendChild(name);
+        info.appendChild(meta);
+
+        const buy = document.createElement("div");
+        const qty = document.createElement("input");
+        qty.type = "number"; qty.min = "1"; qty.value = "1"; qty.className = "qty";
+        const add = document.createElement("button");
+        add.textContent = "Add";
+        add.disabled = p.stock <= 0;
+        add.onclick = function () { addToCart(p, parseInt(qty.value, 10)); };
+        buy.appendChild(qty);
+        buy.appendChild(add);
+
+        card.appendChild(info);
+        card.appendChild(buy);
+        box.appendChild(card);
+      });
+      $("pageNo").textContent = "Page " + page;
+      $("prevBtn").disabled = page <= 1;
+      $("nextBtn").disabled = list.length < PAGE_SIZE;
+    } catch (e) { show(e.message, false); }
+  }
+
+  // ---------- Cart ----------
+  function addToCart(p, quantity) {
+    if (!quantity || quantity < 1) { show("Enter a quantity of 1 or more", false); return; }
+    const found = cart.find(function (c) { return c.product_id === p.product_id; });
+    if (found) found.quantity += quantity;
+    else cart.push({ product_id: p.product_id, name: p.product_name, quantity: quantity });
+    renderCart();
+    show(p.product_name + " added to cart", true);
+  }
+
+  function renderCart() {
+    const box = $("cart");
+    box.textContent = "";
+    if (cart.length === 0) { box.textContent = "Cart is empty."; return; }
+    cart.forEach(function (c, index) {
+      const row = document.createElement("div");
+      row.className = "row";
+      const label = document.createElement("span");
+      label.textContent = c.name + "  x " + c.quantity;
+      const del = document.createElement("button");
+      del.className = "red"; del.textContent = "X";
+      del.onclick = function () { cart.splice(index, 1); renderCart(); };
+      row.appendChild(label);
+      row.appendChild(del);
+      box.appendChild(row);
+    });
+  }
+
+  async function placeOrder() {
+    if (!token) { show("Please login first", false); return; }
+    if (cart.length === 0) { show("Cart is empty", false); return; }
+    try {
+      const items = cart.map(function (c) {
+        return { product_id: c.product_id, quantity: c.quantity };
+      });
+      const data = await call("/orders", { method: "POST", body: JSON.stringify({ items: items }) });
+      cart = [];
+      renderCart();
+      show("Order placed. Order id: " + data.order_id, true);
+      loadProducts();   // stock has changed
+      loadOrders();
+    } catch (e) { show(e.message, false); }
+  }
+
+  // ---------- My orders ----------
+  async function loadOrders() {
+    if (!token) { show("Please login first", false); return; }
+    try {
+      const list = await call("/my-orders");
+      const box = $("orders");
+      box.textContent = "";
+      if (list.length === 0) box.textContent = "No orders yet.";
+      list.forEach(function (o) {
+        const row = document.createElement("div");
+        row.className = "row";
+        row.textContent = "#" + o.order_id + "  -  " + o.status;
+        box.appendChild(row);
+      });
+    } catch (e) { show(e.message, false); }
+  }
+
+  // ---------- Buttons ----------
+  $("loginBtn").onclick = login;
+  $("logoutBtn").onclick = logout;
+  $("searchBtn").onclick = function () { page = 1; loadProducts(); };
+  $("clearBtn").onclick = function () { $("q").value = ""; page = 1; loadProducts(); };
+  $("prevBtn").onclick = function () { if (page > 1) { page--; loadProducts(); } };
+  $("nextBtn").onclick = function () { page++; loadProducts(); };
+  $("orderBtn").onclick = placeOrder;
+  $("ordersBtn").onclick = loadOrders;
+  $("q").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { page = 1; loadProducts(); }
+  });
+
+  updateLoginUI();
+  renderCart();
+  loadProducts();
+</script>
+</body>
+</html>
