@@ -49,23 +49,13 @@ def web_page():
     return FileResponse(Path(__file__).resolve().parents[2] / "frontend" / "index.html")
 
 
-# ---------- Customers ----------
+# ---------- Customers (admin only) ----------
 @app.get("/customers", response_model=List[schemas.Customer])
-def get_customers(db: Session = Depends(get_db)):
+def get_customers(
+    db: Session = Depends(get_db),
+    admin: models.Customer = Depends(require_admin),
+):
     return db.query(models.Customer).all()
-
-
-@app.post("/customers", response_model=schemas.Customer)
-def create_customer(customer: schemas.CustomerCreate, db: Session = Depends(get_db)):
-    new_customer = models.Customer(**customer.model_dump())
-    db.add(new_customer)
-    try:
-        db.commit()
-    except IntegrityError:
-        db.rollback()
-        raise HTTPException(status_code=400, detail="email already exists")
-    db.refresh(new_customer)
-    return new_customer
 
 
 # ---------- Auth ----------
@@ -85,7 +75,11 @@ def signup(data: schemas.SignupRequest, db: Session = Depends(get_db)):
         role="customer",
     )
     db.add(customer)
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status_code=400, detail="email already exists")
     db.refresh(customer)
     return customer
 
@@ -185,7 +179,11 @@ def search_products(
 
 
 @app.post("/products", response_model=schemas.Product)
-def create_product(product: schemas.ProductCreate, db: Session = Depends(get_db)):
+def create_product(
+    product: schemas.ProductCreate,
+    db: Session = Depends(get_db),
+    admin: models.Customer = Depends(require_admin),
+):
     new_product = models.Product(**product.model_dump())
     db.add(new_product)
     db.commit()
