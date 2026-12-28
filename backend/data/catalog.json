@@ -1,0 +1,1064 @@
+[
+ {
+  "product_id": 1,
+  "product_name": "Milk 1L",
+  "category": "Dairy",
+  "price": 60.0,
+  "stock": 67,
+  "unit": "1 L",
+  "description": "Milk for tea, coffee, cereal and cooking. Keep refrigerated and use soon after opening.",
+  "is_essential": true,
+  "image": "1-milk-1l.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Dairy_Crest_Semi_Skimmed_Milk_Bottle.jpg",
+   "title": "Dairy Crest Semi Skimmed Milk Bottle",
+   "author": "Unisouth",
+   "license": "CC BY 3.0"
+  }
+ },
+ {
+  "product_id": 2,
+  "product_name": "Bread",
+  "category": "Bakery",
+  "price": 40.0,
+  "stock": 41,
+  "unit": null,
+  "description": "A loaf of sliced bread for toast and sandwiches.",
+  "is_essential": true,
+  "image": "2-bread.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Tin_Loaf_-_one_slash_in_the_crust.jpg",
+   "title": "Tin Loaf - one slash in the crust",
+   "author": "Mike Finn",
+   "license": "CC BY 2.0"
+  }
+ },
+ {
+  "product_id": 3,
+  "product_name": "Apples 1kg",
+  "category": "Fruits",
+  "price": 120.0,
+  "stock": 25,
+  "unit": "1 kg",
+  "description": "Crisp apples for snacking, salads and lunch boxes.",
+  "is_essential": false,
+  "image": "3-apples-1kg.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Jab%C5%82ka_Gr%C3%B3jeckie.jpg",
+   "title": "Jabłka Grójeckie",
+   "author": "Emka 2018",
+   "license": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "product_id": 7,
+  "product_name": "Milk",
+  "category": "Dairy",
+  "price": 30.0,
+  "stock": 60,
+  "unit": null,
+  "description": "Milk for tea, coffee and everyday cooking. Keep refrigerated.",
+  "is_essential": false,
+  "image": "7-milk.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Buvol%C3%AD_ml%C3%A9ko.jpg",
+   "title": "Buvolí mléko",
+   "author": "JESEK",
+   "license": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "product_id": 10,
+  "product_name": "Eggs",
+  "category": "Dairy",
+  "price": 70.0,
+  "stock": 28,
+  "unit": null,
+  "description": "Eggs for boiling, omelettes and baking. Store in a cool place.",
+  "is_essential": true,
+  "image": "10-eggs.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:6-Pack-Chicken-Eggs.jpg",
+   "title": "6-Pack-Chicken-Eggs",
+   "author": "Evan-Amos",
+   "license": "Public domain"
+  }
+ },
+ {
+  "product_id": 11,
+  "product_name": "Rice 1kg",
+  "category": "Grocery",
+  "price": 60.0,
+  "stock": 48,
+  "unit": "1 kg",
+  "description": "Everyday rice for daily meals. Rinse before cooking.",
+  "is_essential": true,
+  "image": "11-rice-1kg.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Uncooked_ST25_rice_on_bamboo_surface.jpg",
+   "title": "Uncooked ST25 rice on bamboo surface",
+   "author": "VinhNguyen.1257",
+   "license": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "product_id": 12,
+  "product_name": "Apple",
+  "category": "Fruits",
+  "price": 120.0,
+  "stock": 13,
+  "unit": null,
+  "description": "A crisp apple for a quick snack.",
+  "is_essential": false,
+  "image": "12-apple.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Wet_apple_isolated_on_white.jpg",
+   "title": "Wet apple isolated on white",
+   "author": "robin_24",
+   "license": "CC BY 2.0"
+  }
+ },
+ {
+  "product_id": 13,
+  "product_name": "Banana",
+  "category": "Fruits",
+  "price": 50.0,
+  "stock": 37,
+  "unit": null,
+  "description": "Ripe banana, handy for breakfast or a snack.",
+  "is_essential": false,
+  "image": "13-banana.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Banana_(white_background).jpg",
+   "title": "Banana (white background)",
+   "author": "Justus Blümer from Deutschland",
+   "license": "CC BY 2.0"
+  }
+ },
+ {
+  "product_id": 15,
+  "product_name": "Tea 250g",
+  "category": "Grocery",
+  "price": 110.0,
+  "stock": 24,
+  "unit": "250 g",
+  "description": "Tea for your daily cup. Store in an airtight jar.",
+  "is_essential": false,
+  "image": "15-tea-250g.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Ceylon_black_tea_leaves.jpg",
+   "title": "Ceylon black tea leaves",
+   "author": "Patrick Kolencherry",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 16,
+  "product_name": "Biscuits",
+  "category": "Snacks",
+  "price": 20.0,
+  "stock": 99,
+  "unit": null,
+  "description": "Biscuits to go with tea or coffee.",
+  "is_essential": false,
+  "image": "16-biscuits.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Biskuit_Marie_Regal.jpg",
+   "title": "Biskuit Marie Regal",
+   "author": "Midori",
+   "license": "CC BY 3.0"
+  }
+ },
+ {
+  "product_id": 100017,
+  "product_name": "Amul Butter 100g",
+  "category": "Dairy",
+  "price": 58.0,
+  "stock": 59,
+  "unit": "100 g",
+  "description": "Salted Amul butter for toast, parathas and cooking. Keep refrigerated.",
+  "is_essential": false,
+  "image": "100017-amul-butter-100g.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://world.openfoodfacts.org/product/8901262010016",
+   "title": "Amul Pasteurized Butter | Amul | 100.0 g",
+   "author": "Open Food Facts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100018,
+  "product_name": "Paneer 200g",
+  "category": "Dairy",
+  "price": 90.0,
+  "stock": 39,
+  "unit": "200 g",
+  "description": "Soft paneer for curries, tikka and bhurji. Keep refrigerated.",
+  "is_essential": false,
+  "image": "100018-paneer-200g.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Surati_Paneer.jpg",
+   "title": "Surati Paneer",
+   "author": "RonalLee",
+   "license": "CC0"
+  }
+ },
+ {
+  "product_id": 100019,
+  "product_name": "Curd 400g",
+  "category": "Dairy",
+  "price": 35.0,
+  "stock": 70,
+  "unit": "400 g",
+  "description": "Set curd for meals, raita and kadhi. Keep refrigerated.",
+  "is_essential": true,
+  "image": "100019-curd-400g.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openfoodfacts.org/product/8906036673510",
+   "title": "Nandini curd | Nandini",
+   "author": "Open Food Facts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100020,
+  "product_name": "Cheese Slices",
+  "category": "Dairy",
+  "price": 140.0,
+  "stock": 30,
+  "unit": null,
+  "description": "Cheese slices for sandwiches, burgers and toast. Keep refrigerated.",
+  "is_essential": false,
+  "image": "100020-cheese-slices.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Emmental_slices.jpg",
+   "title": "Emmental slices",
+   "author": "Tiia Monto",
+   "license": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "product_id": 100021,
+  "product_name": "Brown Bread",
+  "category": "Bakery",
+  "price": 45.0,
+  "stock": 34,
+  "unit": null,
+  "description": "A loaf of sliced brown bread for toast and sandwiches.",
+  "is_essential": false,
+  "image": "100021-brown-bread.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Vegan_Nine_Grain_Whole_Wheat_Bread.jpg",
+   "title": "Vegan Nine Grain Whole Wheat Bread",
+   "author": "Mattie Hagedorn",
+   "license": "CC BY-SA 2.0"
+  }
+ },
+ {
+  "product_id": 100022,
+  "product_name": "Pav 6 pcs",
+  "category": "Bakery",
+  "price": 30.0,
+  "stock": 49,
+  "unit": "6 pieces",
+  "description": "Soft pav for pav bhaji, vada pav or misal.",
+  "is_essential": false,
+  "image": "100022-pav-6-pcs.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Pav_Bread.jpg",
+   "title": "Pav Bread",
+   "author": "Shraddha.kacha",
+   "license": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "product_id": 100023,
+  "product_name": "Cake Rusk",
+  "category": "Bakery",
+  "price": 55.0,
+  "stock": 39,
+  "unit": null,
+  "description": "Crunchy twice-baked cake slices to dip in tea.",
+  "is_essential": false,
+  "image": "100023-cake-rusk.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openfoodfacts.org/product/0812042004430",
+   "title": "Cake rusk | 8 oz",
+   "author": "Open Food Facts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100024,
+  "product_name": "Banana 1 dozen",
+  "category": "Fruits",
+  "price": 60.0,
+  "stock": 43,
+  "unit": "1 dozen",
+  "description": "Twelve bananas for breakfast, shakes and snacks.",
+  "is_essential": false,
+  "image": "100024-banana-1-dozen.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Bananas_white_background_DS.jpg",
+   "title": "Bananas white background DS",
+   "author": "Augustus Binu : flickr",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100025,
+  "product_name": "Mango 1kg",
+  "category": "Fruits",
+  "price": 150.0,
+  "stock": 24,
+  "unit": "1 kg",
+  "description": "Sweet mangoes to eat fresh or make into aamras and shakes.",
+  "is_essential": false,
+  "image": "100025-mango-1kg.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Anwar_Ratole.JPG",
+   "title": "Anwar Ratole",
+   "author": "Khalid Mahmood",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100026,
+  "product_name": "Orange 1kg",
+  "category": "Fruits",
+  "price": 90.0,
+  "stock": 29,
+  "unit": "1 kg",
+  "description": "Juicy oranges to peel, share or squeeze.",
+  "is_essential": false,
+  "image": "100026-orange-1kg.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Citrus_sinensis.jpg",
+   "title": "Citrus sinensis",
+   "author": "Neutrality",
+   "license": "Public domain"
+  }
+ },
+ {
+  "product_id": 100027,
+  "product_name": "Grapes 500g",
+  "category": "Fruits",
+  "price": 80.0,
+  "stock": 27,
+  "unit": "500 g",
+  "description": "Fresh grapes. Rinse well before eating.",
+  "is_essential": false,
+  "image": "100027-grapes-500g.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://www.rawpixel.com/image/5919560/photo-image-public-domain-plant-green",
+   "title": "Free green grapes white background",
+   "author": "rawpixel",
+   "license": "CC0"
+  }
+ },
+ {
+  "product_id": 100028,
+  "product_name": "Papaya",
+  "category": "Fruits",
+  "price": 50.0,
+  "stock": 19,
+  "unit": null,
+  "description": "Papaya for breakfast bowls and fruit salads.",
+  "is_essential": false,
+  "image": "100028-papaya.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Brassicales_-_Carica_papaya_-_5.jpg",
+   "title": "Brassicales - Carica papaya - 5",
+   "author": "Emőke Dénes",
+   "license": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "product_id": 100029,
+  "product_name": "Tomato 1kg",
+  "category": "Vegetables",
+  "price": 30.0,
+  "stock": 79,
+  "unit": "1 kg",
+  "description": "Tomatoes for curries, salads and chutneys.",
+  "is_essential": true,
+  "image": "100029-tomato-1kg.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:A_Tomato.jpg",
+   "title": "A Tomato",
+   "author": "Donovan Govan.",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100030,
+  "product_name": "Onion 1kg",
+  "category": "Vegetables",
+  "price": 35.0,
+  "stock": 89,
+  "unit": "1 kg",
+  "description": "Onions, the start of most curries.",
+  "is_essential": true,
+  "image": "100030-onion-1kg.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Chuvannulli.jpg",
+   "title": "Chuvannulli",
+   "author": "Caduser2003 at Malayalam Wikipedia",
+   "license": "CC BY-SA 2.5"
+  }
+ },
+ {
+  "product_id": 100031,
+  "product_name": "Potato 1kg",
+  "category": "Vegetables",
+  "price": 28.0,
+  "stock": 100,
+  "unit": "1 kg",
+  "description": "Potatoes for sabzi, parathas and fries. Store in a cool, dark place.",
+  "is_essential": true,
+  "image": "100031-potato-1kg.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Potatoes_2.jpg",
+   "title": "Potatoes 2",
+   "author": "Tiia Monto",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100032,
+  "product_name": "Carrot 500g",
+  "category": "Vegetables",
+  "price": 32.0,
+  "stock": 45,
+  "unit": "500 g",
+  "description": "Crunchy carrots for salads, sabzi and halwa.",
+  "is_essential": false,
+  "image": "100032-carrot-500g.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://www.rawpixel.com/image/5914574/free-carrot-image-public-domain-food-cc0-photo",
+   "title": "Free carrot image",
+   "author": "rawpixel",
+   "license": "CC0"
+  }
+ },
+ {
+  "product_id": 100033,
+  "product_name": "Spinach Bunch",
+  "category": "Vegetables",
+  "price": 20.0,
+  "stock": 50,
+  "unit": "1 bunch",
+  "description": "Spinach leaves for palak paneer, dal and soup. Wash well before cooking.",
+  "is_essential": false,
+  "image": "100033-spinach-bunch.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Cal_Mart_spinach_bun_(33511606462).jpg",
+   "title": "Cal Mart spinach bun (33511606462)",
+   "author": "Willis Lam",
+   "license": "CC BY-SA 2.0"
+  }
+ },
+ {
+  "product_id": 100034,
+  "product_name": "Cucumber 500g",
+  "category": "Vegetables",
+  "price": 25.0,
+  "stock": 55,
+  "unit": "500 g",
+  "description": "Cool, crisp cucumbers for salads and raita.",
+  "is_essential": false,
+  "image": "100034-cucumber-500g.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:0106_komkommer_sealed.jpg",
+   "title": "0106 komkommer sealed",
+   "author": "Frits weet het",
+   "license": "CC BY 3.0"
+  }
+ },
+ {
+  "product_id": 100035,
+  "product_name": "Atta 5kg",
+  "category": "Grocery",
+  "price": 240.0,
+  "stock": 35,
+  "unit": "5 kg",
+  "description": "Whole wheat flour for rotis, parathas and puris.",
+  "is_essential": true,
+  "image": "100035-atta-5kg.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openfoodfacts.org/product/8901725121143",
+   "title": "Aashirvaad whole wheat atta | aashirvaad | 1kg",
+   "author": "Open Food Facts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100036,
+  "product_name": "Basmati Rice 1kg",
+  "category": "Grocery",
+  "price": 110.0,
+  "stock": 50,
+  "unit": "1 kg",
+  "description": "Long-grain basmati rice for biryani and pulao.",
+  "is_essential": false,
+  "image": "100036-basmati-rice-1kg.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openfoodfacts.org/product/0690225101134",
+   "title": "India Gate Basmati Rice Dubar | India Gate | 1 kg",
+   "author": "Open Food Facts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100037,
+  "product_name": "Toor Dal 1kg",
+  "category": "Grocery",
+  "price": 150.0,
+  "stock": 40,
+  "unit": "1 kg",
+  "description": "Split pigeon peas for dal and sambar.",
+  "is_essential": true,
+  "image": "100037-toor-dal-1kg.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openfoodfacts.org/product/0746935885595",
+   "title": "Toor dal",
+   "author": "Open Food Facts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100038,
+  "product_name": "Sugar 1kg",
+  "category": "Grocery",
+  "price": 48.0,
+  "stock": 60,
+  "unit": "1 kg",
+  "description": "White sugar for tea, sweets and baking.",
+  "is_essential": true,
+  "image": "100038-sugar-1kg.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Kristalsuiker.jpg",
+   "title": "Kristalsuiker",
+   "author": "Ibu",
+   "license": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "product_id": 100039,
+  "product_name": "Salt 1kg",
+  "category": "Grocery",
+  "price": 22.0,
+  "stock": 80,
+  "unit": "1 kg",
+  "description": "Table salt for everyday cooking.",
+  "is_essential": true,
+  "image": "100039-salt-1kg.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openfoodfacts.org/product/8904043901015",
+   "title": "Tata Salt | Tata | 1 kg",
+   "author": "Open Food Facts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100040,
+  "product_name": "Sunflower Oil 1L",
+  "category": "Grocery",
+  "price": 140.0,
+  "stock": 45,
+  "unit": "1 L",
+  "description": "Sunflower oil for frying and everyday cooking.",
+  "is_essential": true,
+  "image": "100040-sunflower-oil-1l.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openfoodfacts.org/product/8906007280272",
+   "title": "Fortune Sunlite Refined Sunflower Oil",
+   "author": "Open Food Facts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100041,
+  "product_name": "Tea Powder 250g",
+  "category": "Grocery",
+  "price": 120.0,
+  "stock": 35,
+  "unit": "250 g",
+  "description": "Tea powder for a strong cup of chai.",
+  "is_essential": false,
+  "image": "100041-tea-powder-250g.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:CTC_tea.jpg",
+   "title": "CTC tea",
+   "author": "Naresh.limbu at English Wikipedia",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100042,
+  "product_name": "Coffee 100g",
+  "category": "Grocery",
+  "price": 210.0,
+  "stock": 25,
+  "unit": "100 g",
+  "description": "Coffee for hot cups and cold coffee. Keep the pack tightly closed.",
+  "is_essential": false,
+  "image": "100042-coffee-100g.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Kaffee.loesl.JPG",
+   "title": "Kaffee.loesl",
+   "author": "User:Mattes",
+   "license": "Public domain"
+  }
+ },
+ {
+  "product_id": 100043,
+  "product_name": "Turmeric Powder 100g",
+  "category": "Grocery",
+  "price": 40.0,
+  "stock": 50,
+  "unit": "100 g",
+  "description": "Ground turmeric for curries, dal and haldi milk.",
+  "is_essential": false,
+  "image": "100043-turmeric-powder-100g.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Turmeric_Powder.jpg",
+   "title": "Turmeric Powder",
+   "author": "Marina Pershina",
+   "license": "CC0"
+  }
+ },
+ {
+  "product_id": 100044,
+  "product_name": "Maggi Noodles 4 pack",
+  "category": "Snacks",
+  "price": 56.0,
+  "stock": 70,
+  "unit": "Pack of 4",
+  "description": "Maggi noodles, ready after a few minutes of cooking.",
+  "is_essential": false,
+  "image": "100044-maggi-noodles-4-pack.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openfoodfacts.org/product/8901058023800",
+   "title": "Maggi 2-minute noodles Masala | maggi', 'xx:nestle | 8 x 70g (560g)",
+   "author": "Open Food Facts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100045,
+  "product_name": "Lays Chips",
+  "category": "Snacks",
+  "price": 20.0,
+  "stock": 100,
+  "unit": null,
+  "description": "A bag of Lay's potato chips.",
+  "is_essential": false,
+  "image": "100045-lays-chips.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openfoodfacts.org/product/8901491502023",
+   "title": "Lay's - India's Magic Masala | Inc.', 'xx:PepsiCo | 11g",
+   "author": "Open Food Facts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100046,
+  "product_name": "Parle-G Biscuits",
+  "category": "Snacks",
+  "price": 10.0,
+  "stock": 150,
+  "unit": null,
+  "description": "Parle-G glucose biscuits, a classic with chai.",
+  "is_essential": false,
+  "image": "100046-parle-g-biscuits.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openfoodfacts.org/product/0723246187013",
+   "title": "Parle-G | PARLE",
+   "author": "Open Food Facts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100047,
+  "product_name": "Good Day Cookies",
+  "category": "Snacks",
+  "price": 30.0,
+  "stock": 90,
+  "unit": null,
+  "description": "Britannia Good Day cookies for tea time.",
+  "is_essential": false,
+  "image": "100047-good-day-cookies.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openfoodfacts.org/product/8901063092853",
+   "title": "Good Day cashew cookie | Britannia | 30.2 g",
+   "author": "Open Food Facts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100048,
+  "product_name": "Namkeen Mixture 200g",
+  "category": "Snacks",
+  "price": 60.0,
+  "stock": 55,
+  "unit": "200 g",
+  "description": "A crunchy, spicy mix of fried savoury snacks.",
+  "is_essential": false,
+  "image": "100048-namkeen-mixture-200g.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openfoodfacts.org/product/8904004400939",
+   "title": "haldirams mixture 200 gram | Haldiram | 200g",
+   "author": "Open Food Facts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100049,
+  "product_name": "Chocolate Bar",
+  "category": "Snacks",
+  "price": 40.0,
+  "stock": 80,
+  "unit": null,
+  "description": "A bar of chocolate to share, or not.",
+  "is_essential": false,
+  "image": "100049-chocolate-bar.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openfoodfacts.org/product/8901262070454",
+   "title": "Amul Dark Chocolate | Amul | 40g",
+   "author": "Open Food Facts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100050,
+  "product_name": "Cola 750ml",
+  "category": "Beverages",
+  "price": 40.0,
+  "stock": 60,
+  "unit": "750 ml",
+  "description": "A fizzy cola drink. Serve chilled.",
+  "is_essential": false,
+  "image": "100050-cola-750ml.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openfoodfacts.org/product/8901764042911",
+   "title": "Thums up | Thums up | 250 ml",
+   "author": "Open Food Facts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100051,
+  "product_name": "Orange Juice 1L",
+  "category": "Beverages",
+  "price": 110.0,
+  "stock": 30,
+  "unit": "1 L",
+  "description": "Orange juice for breakfast or any time. Refrigerate after opening.",
+  "is_essential": false,
+  "image": "100051-orange-juice-1l.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openfoodfacts.org/product/8901888005397",
+   "title": "Real active 100% orange juice | Dabur', 'xx:Real | 1 l",
+   "author": "Open Food Facts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100052,
+  "product_name": "Mineral Water 1L",
+  "category": "Beverages",
+  "price": 20.0,
+  "stock": 150,
+  "unit": "1 L",
+  "description": "A sealed bottle of drinking water.",
+  "is_essential": false,
+  "image": "100052-mineral-water-1l.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openfoodfacts.org/product/8901764082405",
+   "title": "Kinley Mineral Water 1ltr | Kinley | 6",
+   "author": "Open Food Facts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100053,
+  "product_name": "Lassi 200ml",
+  "category": "Beverages",
+  "price": 25.0,
+  "stock": 45,
+  "unit": "200 ml",
+  "description": "A chilled yogurt drink for hot days. Keep refrigerated.",
+  "is_essential": false,
+  "image": "100053-lassi-200ml.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openfoodfacts.org/product/8901262200189",
+   "title": "Amul Lassi 200ml | Amul | 200mL",
+   "author": "Open Food Facts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100054,
+  "product_name": "Energy Drink",
+  "category": "Beverages",
+  "price": 99.0,
+  "stock": 35,
+  "unit": null,
+  "description": "A caffeinated energy drink. Not meant for children.",
+  "is_essential": false,
+  "image": "100054-energy-drink.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openfoodfacts.org/product/90162602",
+   "title": "Red Bull Energy Drink | Red Bull | 250 ml",
+   "author": "Open Food Facts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100055,
+  "product_name": "Soap Bar",
+  "category": "Personal Care",
+  "price": 38.0,
+  "stock": 70,
+  "unit": null,
+  "description": "A bar of soap for hands and bath.",
+  "is_essential": false,
+  "image": "100055-soap-bar.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openbeautyfacts.org/product/8717163607268",
+   "title": "Dove Savon Pain de Toilette Exfoliating Anti-Bactérien x1 | Dove | 1 pièce (0.1 kg)",
+   "author": "openbeautyfacts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100056,
+  "product_name": "Shampoo 180ml",
+  "category": "Personal Care",
+  "price": 125.0,
+  "stock": 39,
+  "unit": "180 ml",
+  "description": "Shampoo for regular hair washing. Avoid contact with eyes.",
+  "is_essential": false,
+  "image": "100056-shampoo-180ml.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:2023_Szampon_przeciw%C5%82upie%C5%BCowy_Ziaja.jpg",
+   "title": "2023 Szampon przeciwłupieżowy Ziaja",
+   "author": "Jacek Halicki",
+   "license": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "product_id": 100057,
+  "product_name": "Toothpaste 150g",
+  "category": "Personal Care",
+  "price": 95.0,
+  "stock": 55,
+  "unit": "150 g",
+  "description": "Toothpaste for brushing twice a day.",
+  "is_essential": false,
+  "image": "100057-toothpaste-150g.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:23-red_tooth_paste1.jpg",
+   "title": "23-red tooth paste1",
+   "author": "NArulKumaran",
+   "license": "CC BY-SA 4.0"
+  }
+ },
+ {
+  "product_id": 100058,
+  "product_name": "Face Wash",
+  "category": "Personal Care",
+  "price": 150.0,
+  "stock": 30,
+  "unit": null,
+  "description": "Face wash for daily cleansing. Avoid contact with eyes.",
+  "is_essential": false,
+  "image": "100058-face-wash.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openbeautyfacts.org/product/8901138511784",
+   "title": "Purifying Neem Face Wash | Himalaya | 150 ml",
+   "author": "openbeautyfacts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100059,
+  "product_name": "Deodorant",
+  "category": "Personal Care",
+  "price": 180.0,
+  "stock": 25,
+  "unit": null,
+  "description": "Deodorant for everyday freshness. For external use only.",
+  "is_essential": false,
+  "image": "100059-deodorant.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Dove150mlBeautyFinish.jpg",
+   "title": "Dove150mlBeautyFinish",
+   "author": "Unilever",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100060,
+  "product_name": "Dishwash Liquid 500ml",
+  "category": "Household",
+  "price": 105.0,
+  "stock": 40,
+  "unit": "500 ml",
+  "description": "Liquid soap that cuts grease on plates and pans.",
+  "is_essential": false,
+  "image": "100060-dishwash-liquid-500ml.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openproductsfacts.org/product/3560071197292",
+   "title": "liquide vaisselle eco planète | Carrefour | 500 ml",
+   "author": "openproductsfacts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100061,
+  "product_name": "Detergent Powder 1kg",
+  "category": "Household",
+  "price": 130.0,
+  "stock": 45,
+  "unit": "1 kg",
+  "description": "Detergent powder for washing clothes.",
+  "is_essential": false,
+  "image": "100061-detergent-powder-1kg.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openproductsfacts.org/product/8001090282767",
+   "title": "ARIEL | Ariel, P&G | 2340 g",
+   "author": "openproductsfacts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100062,
+  "product_name": "Floor Cleaner 1L",
+  "category": "Household",
+  "price": 160.0,
+  "stock": 30,
+  "unit": "1 L",
+  "description": "Liquid cleaner for mopping floors. Keep away from children.",
+  "is_essential": false,
+  "image": "100062-floor-cleaner-1l.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openproductsfacts.org/product/6295120040294",
+   "title": "DETTOL FLOOR CLEANER | | 3L",
+   "author": "openproductsfacts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100063,
+  "product_name": "Garbage Bags",
+  "category": "Household",
+  "price": 70.0,
+  "stock": 50,
+  "unit": null,
+  "description": "Bags to line your dustbin.",
+  "is_essential": false,
+  "image": "100063-garbage-bags.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://world.openproductsfacts.org/product/2000000117276",
+   "title": "Producto de limpieza, bolsas de basura - Sacs à Poubelle | | 400",
+   "author": "openproductsfacts contributors",
+   "license": "CC BY-SA 3.0"
+  }
+ },
+ {
+  "product_id": 100064,
+  "product_name": "Tissue Roll",
+  "category": "Household",
+  "price": 45.0,
+  "stock": 60,
+  "unit": null,
+  "description": "A soft tissue roll for home use.",
+  "is_essential": false,
+  "image": "100064-tissue-roll.webp",
+  "image_status": "verified",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:A_Roll_of_Toilet_Paper.JPG",
+   "title": "A Roll of Toilet Paper",
+   "author": "Dwight Burdette",
+   "license": "CC BY 3.0"
+  }
+ },
+ {
+  "product_id": 100065,
+  "product_name": "Matchbox Pack",
+  "category": "Household",
+  "price": 12.0,
+  "stock": 120,
+  "unit": null,
+  "description": "Matchboxes for the kitchen and pooja room. Keep away from children.",
+  "is_essential": false,
+  "image": "100065-matchbox-pack.webp",
+  "image_status": "representative",
+  "source": {
+   "page": "https://commons.wikimedia.org/wiki/File:Co-Op_lucifers_pak_pic1.JPG",
+   "title": "Co-Op lucifers pak pic1",
+   "author": "Alf van Beem",
+   "license": "Public domain"
+  }
+ }
+]
