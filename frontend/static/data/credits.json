@@ -1,0 +1,415 @@
+[
+ {
+  "product_name": "Milk 1L",
+  "page": "https://commons.wikimedia.org/wiki/File:Dairy_Crest_Semi_Skimmed_Milk_Bottle.jpg",
+  "title": "Dairy Crest Semi Skimmed Milk Bottle",
+  "author": "Unisouth",
+  "license": "CC BY 3.0"
+ },
+ {
+  "product_name": "Bread",
+  "page": "https://commons.wikimedia.org/wiki/File:Tin_Loaf_-_one_slash_in_the_crust.jpg",
+  "title": "Tin Loaf - one slash in the crust",
+  "author": "Mike Finn",
+  "license": "CC BY 2.0"
+ },
+ {
+  "product_name": "Apples 1kg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jab%C5%82ka_Gr%C3%B3jeckie.jpg",
+  "title": "Jabłka Grójeckie",
+  "author": "Emka 2018",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "product_name": "Milk",
+  "page": "https://commons.wikimedia.org/wiki/File:Buvol%C3%AD_ml%C3%A9ko.jpg",
+  "title": "Buvolí mléko",
+  "author": "JESEK",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "product_name": "Eggs",
+  "page": "https://commons.wikimedia.org/wiki/File:6-Pack-Chicken-Eggs.jpg",
+  "title": "6-Pack-Chicken-Eggs",
+  "author": "Evan-Amos",
+  "license": "Public domain"
+ },
+ {
+  "product_name": "Rice 1kg",
+  "page": "https://commons.wikimedia.org/wiki/File:Uncooked_ST25_rice_on_bamboo_surface.jpg",
+  "title": "Uncooked ST25 rice on bamboo surface",
+  "author": "VinhNguyen.1257",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "product_name": "Apple",
+  "page": "https://commons.wikimedia.org/wiki/File:Wet_apple_isolated_on_white.jpg",
+  "title": "Wet apple isolated on white",
+  "author": "robin_24",
+  "license": "CC BY 2.0"
+ },
+ {
+  "product_name": "Banana",
+  "page": "https://commons.wikimedia.org/wiki/File:Banana_(white_background).jpg",
+  "title": "Banana (white background)",
+  "author": "Justus Blümer from Deutschland",
+  "license": "CC BY 2.0"
+ },
+ {
+  "product_name": "Tea 250g",
+  "page": "https://commons.wikimedia.org/wiki/File:Ceylon_black_tea_leaves.jpg",
+  "title": "Ceylon black tea leaves",
+  "author": "Patrick Kolencherry",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Biscuits",
+  "page": "https://commons.wikimedia.org/wiki/File:Biskuit_Marie_Regal.jpg",
+  "title": "Biskuit Marie Regal",
+  "author": "Midori",
+  "license": "CC BY 3.0"
+ },
+ {
+  "product_name": "Amul Butter 100g",
+  "page": "https://world.openfoodfacts.org/product/8901262010016",
+  "title": "Amul Pasteurized Butter | Amul | 100.0 g",
+  "author": "Open Food Facts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Paneer 200g",
+  "page": "https://commons.wikimedia.org/wiki/File:Surati_Paneer.jpg",
+  "title": "Surati Paneer",
+  "author": "RonalLee",
+  "license": "CC0"
+ },
+ {
+  "product_name": "Curd 400g",
+  "page": "https://world.openfoodfacts.org/product/8906036673510",
+  "title": "Nandini curd | Nandini",
+  "author": "Open Food Facts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Cheese Slices",
+  "page": "https://commons.wikimedia.org/wiki/File:Emmental_slices.jpg",
+  "title": "Emmental slices",
+  "author": "Tiia Monto",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "product_name": "Brown Bread",
+  "page": "https://commons.wikimedia.org/wiki/File:Vegan_Nine_Grain_Whole_Wheat_Bread.jpg",
+  "title": "Vegan Nine Grain Whole Wheat Bread",
+  "author": "Mattie Hagedorn",
+  "license": "CC BY-SA 2.0"
+ },
+ {
+  "product_name": "Pav 6 pcs",
+  "page": "https://commons.wikimedia.org/wiki/File:Pav_Bread.jpg",
+  "title": "Pav Bread",
+  "author": "Shraddha.kacha",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "product_name": "Cake Rusk",
+  "page": "https://world.openfoodfacts.org/product/0812042004430",
+  "title": "Cake rusk | 8 oz",
+  "author": "Open Food Facts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Banana 1 dozen",
+  "page": "https://commons.wikimedia.org/wiki/File:Bananas_white_background_DS.jpg",
+  "title": "Bananas white background DS",
+  "author": "Augustus Binu : flickr",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Mango 1kg",
+  "page": "https://commons.wikimedia.org/wiki/File:Anwar_Ratole.JPG",
+  "title": "Anwar Ratole",
+  "author": "Khalid Mahmood",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Orange 1kg",
+  "page": "https://commons.wikimedia.org/wiki/File:Citrus_sinensis.jpg",
+  "title": "Citrus sinensis",
+  "author": "Neutrality",
+  "license": "Public domain"
+ },
+ {
+  "product_name": "Grapes 500g",
+  "page": "https://www.rawpixel.com/image/5919560/photo-image-public-domain-plant-green",
+  "title": "Free green grapes white background",
+  "author": "rawpixel",
+  "license": "CC0"
+ },
+ {
+  "product_name": "Papaya",
+  "page": "https://commons.wikimedia.org/wiki/File:Brassicales_-_Carica_papaya_-_5.jpg",
+  "title": "Brassicales - Carica papaya - 5",
+  "author": "Emőke Dénes",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "product_name": "Tomato 1kg",
+  "page": "https://commons.wikimedia.org/wiki/File:A_Tomato.jpg",
+  "title": "A Tomato",
+  "author": "Donovan Govan.",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Onion 1kg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chuvannulli.jpg",
+  "title": "Chuvannulli",
+  "author": "Caduser2003 at Malayalam Wikipedia",
+  "license": "CC BY-SA 2.5"
+ },
+ {
+  "product_name": "Potato 1kg",
+  "page": "https://commons.wikimedia.org/wiki/File:Potatoes_2.jpg",
+  "title": "Potatoes 2",
+  "author": "Tiia Monto",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Carrot 500g",
+  "page": "https://www.rawpixel.com/image/5914574/free-carrot-image-public-domain-food-cc0-photo",
+  "title": "Free carrot image",
+  "author": "rawpixel",
+  "license": "CC0"
+ },
+ {
+  "product_name": "Spinach Bunch",
+  "page": "https://commons.wikimedia.org/wiki/File:Cal_Mart_spinach_bun_(33511606462).jpg",
+  "title": "Cal Mart spinach bun (33511606462)",
+  "author": "Willis Lam",
+  "license": "CC BY-SA 2.0"
+ },
+ {
+  "product_name": "Cucumber 500g",
+  "page": "https://commons.wikimedia.org/wiki/File:0106_komkommer_sealed.jpg",
+  "title": "0106 komkommer sealed",
+  "author": "Frits weet het",
+  "license": "CC BY 3.0"
+ },
+ {
+  "product_name": "Atta 5kg",
+  "page": "https://world.openfoodfacts.org/product/8901725121143",
+  "title": "Aashirvaad whole wheat atta | aashirvaad | 1kg",
+  "author": "Open Food Facts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Basmati Rice 1kg",
+  "page": "https://world.openfoodfacts.org/product/0690225101134",
+  "title": "India Gate Basmati Rice Dubar | India Gate | 1 kg",
+  "author": "Open Food Facts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Toor Dal 1kg",
+  "page": "https://world.openfoodfacts.org/product/0746935885595",
+  "title": "Toor dal",
+  "author": "Open Food Facts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Sugar 1kg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kristalsuiker.jpg",
+  "title": "Kristalsuiker",
+  "author": "Ibu",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "product_name": "Salt 1kg",
+  "page": "https://world.openfoodfacts.org/product/8904043901015",
+  "title": "Tata Salt | Tata | 1 kg",
+  "author": "Open Food Facts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Sunflower Oil 1L",
+  "page": "https://world.openfoodfacts.org/product/8906007280272",
+  "title": "Fortune Sunlite Refined Sunflower Oil",
+  "author": "Open Food Facts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Tea Powder 250g",
+  "page": "https://commons.wikimedia.org/wiki/File:CTC_tea.jpg",
+  "title": "CTC tea",
+  "author": "Naresh.limbu at English Wikipedia",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Coffee 100g",
+  "page": "https://commons.wikimedia.org/wiki/File:Kaffee.loesl.JPG",
+  "title": "Kaffee.loesl",
+  "author": "User:Mattes",
+  "license": "Public domain"
+ },
+ {
+  "product_name": "Turmeric Powder 100g",
+  "page": "https://commons.wikimedia.org/wiki/File:Turmeric_Powder.jpg",
+  "title": "Turmeric Powder",
+  "author": "Marina Pershina",
+  "license": "CC0"
+ },
+ {
+  "product_name": "Maggi Noodles 4 pack",
+  "page": "https://world.openfoodfacts.org/product/8901058023800",
+  "title": "Maggi 2-minute noodles Masala | maggi', 'xx:nestle | 8 x 70g (560g)",
+  "author": "Open Food Facts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Lays Chips",
+  "page": "https://world.openfoodfacts.org/product/8901491502023",
+  "title": "Lay's - India's Magic Masala | Inc.', 'xx:PepsiCo | 11g",
+  "author": "Open Food Facts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Parle-G Biscuits",
+  "page": "https://world.openfoodfacts.org/product/0723246187013",
+  "title": "Parle-G | PARLE",
+  "author": "Open Food Facts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Good Day Cookies",
+  "page": "https://world.openfoodfacts.org/product/8901063092853",
+  "title": "Good Day cashew cookie | Britannia | 30.2 g",
+  "author": "Open Food Facts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Namkeen Mixture 200g",
+  "page": "https://world.openfoodfacts.org/product/8904004400939",
+  "title": "haldirams mixture 200 gram | Haldiram | 200g",
+  "author": "Open Food Facts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Chocolate Bar",
+  "page": "https://world.openfoodfacts.org/product/8901262070454",
+  "title": "Amul Dark Chocolate | Amul | 40g",
+  "author": "Open Food Facts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Cola 750ml",
+  "page": "https://world.openfoodfacts.org/product/8901764042911",
+  "title": "Thums up | Thums up | 250 ml",
+  "author": "Open Food Facts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Orange Juice 1L",
+  "page": "https://world.openfoodfacts.org/product/8901888005397",
+  "title": "Real active 100% orange juice | Dabur', 'xx:Real | 1 l",
+  "author": "Open Food Facts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Mineral Water 1L",
+  "page": "https://world.openfoodfacts.org/product/8901764082405",
+  "title": "Kinley Mineral Water 1ltr | Kinley | 6",
+  "author": "Open Food Facts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Lassi 200ml",
+  "page": "https://world.openfoodfacts.org/product/8901262200189",
+  "title": "Amul Lassi 200ml | Amul | 200mL",
+  "author": "Open Food Facts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Energy Drink",
+  "page": "https://world.openfoodfacts.org/product/90162602",
+  "title": "Red Bull Energy Drink | Red Bull | 250 ml",
+  "author": "Open Food Facts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Soap Bar",
+  "page": "https://world.openbeautyfacts.org/product/8717163607268",
+  "title": "Dove Savon Pain de Toilette Exfoliating Anti-Bactérien x1 | Dove | 1 pièce (0.1 kg)",
+  "author": "openbeautyfacts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Shampoo 180ml",
+  "page": "https://commons.wikimedia.org/wiki/File:2023_Szampon_przeciw%C5%82upie%C5%BCowy_Ziaja.jpg",
+  "title": "2023 Szampon przeciwłupieżowy Ziaja",
+  "author": "Jacek Halicki",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "product_name": "Toothpaste 150g",
+  "page": "https://commons.wikimedia.org/wiki/File:23-red_tooth_paste1.jpg",
+  "title": "23-red tooth paste1",
+  "author": "NArulKumaran",
+  "license": "CC BY-SA 4.0"
+ },
+ {
+  "product_name": "Face Wash",
+  "page": "https://world.openbeautyfacts.org/product/8901138511784",
+  "title": "Purifying Neem Face Wash | Himalaya | 150 ml",
+  "author": "openbeautyfacts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Deodorant",
+  "page": "https://commons.wikimedia.org/wiki/File:Dove150mlBeautyFinish.jpg",
+  "title": "Dove150mlBeautyFinish",
+  "author": "Unilever",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Dishwash Liquid 500ml",
+  "page": "https://world.openproductsfacts.org/product/3560071197292",
+  "title": "liquide vaisselle eco planète | Carrefour | 500 ml",
+  "author": "openproductsfacts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Detergent Powder 1kg",
+  "page": "https://world.openproductsfacts.org/product/8001090282767",
+  "title": "ARIEL | Ariel, P&G | 2340 g",
+  "author": "openproductsfacts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Floor Cleaner 1L",
+  "page": "https://world.openproductsfacts.org/product/6295120040294",
+  "title": "DETTOL FLOOR CLEANER | | 3L",
+  "author": "openproductsfacts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Garbage Bags",
+  "page": "https://world.openproductsfacts.org/product/2000000117276",
+  "title": "Producto de limpieza, bolsas de basura - Sacs à Poubelle | | 400",
+  "author": "openproductsfacts contributors",
+  "license": "CC BY-SA 3.0"
+ },
+ {
+  "product_name": "Tissue Roll",
+  "page": "https://commons.wikimedia.org/wiki/File:A_Roll_of_Toilet_Paper.JPG",
+  "title": "A Roll of Toilet Paper",
+  "author": "Dwight Burdette",
+  "license": "CC BY 3.0"
+ },
+ {
+  "product_name": "Matchbox Pack",
+  "page": "https://commons.wikimedia.org/wiki/File:Co-Op_lucifers_pak_pic1.JPG",
+  "title": "Co-Op lucifers pak pic1",
+  "author": "Alf van Beem",
+  "license": "Public domain"
+ }
+]

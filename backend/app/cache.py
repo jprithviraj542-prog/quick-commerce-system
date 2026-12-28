@@ -10,12 +10,14 @@ def get(key):
         return None
     value, expires_at = item
     if time.time() > expires_at:
-        del _store[key]
+        _store.pop(key, None)
         return None
     return value
 
 
 def set(key, value, ttl=30):
+    if len(_store) > 1000:  # searches could otherwise fill the memory
+        _store.clear()
     _store[key] = (value, time.time() + ttl)
 
 

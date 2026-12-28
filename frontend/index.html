@@ -1,271 +1,78 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quick Commerce</title>
-<style>
-  * { box-sizing: border-box; }
-  body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
-  header { background: #0c831f; color: #fff; padding: 14px 20px; display: flex;
-           justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-  header h1 { margin: 0; font-size: 22px; }
-  .login input { padding: 7px; border: none; border-radius: 4px; margin-right: 4px; }
-  button { background: #0c831f; color: #fff; border: none; padding: 8px 14px;
-           border-radius: 4px; cursor: pointer; font-size: 14px; }
-  button.light { background: #fff; color: #0c831f; }
-  button.red { background: #d93025; }
-  button:disabled { opacity: 0.5; cursor: not-allowed; }
-  #msg { padding: 10px 20px; font-size: 14px; display: none; }
-  #msg.ok { background: #e6f4ea; color: #137333; display: block; }
-  #msg.err { background: #fce8e6; color: #c5221f; display: block; }
-  main { display: flex; gap: 20px; padding: 20px; flex-wrap: wrap; }
-  .left { flex: 2; min-width: 300px; }
-  .right { flex: 1; min-width: 260px; }
-  .card { background: #fff; border-radius: 8px; padding: 14px; margin-bottom: 12px;
-          box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-  .product { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .product b { font-size: 16px; }
-  .muted { color: #666; font-size: 13px; }
-  .search { display: flex; gap: 8px; margin-bottom: 12px; }
-  .search input { flex: 1; padding: 9px; border: 1px solid #ccc; border-radius: 4px; }
-  .qty { width: 55px; padding: 6px; }
-  .pager { display: flex; gap: 10px; align-items: center; }
-  .row { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QuickKart</title>
+<meta name="description" content="QuickKart, a grocery ordering demo built with FastAPI and PostgreSQL.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/static/images/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/css/app.css">
+<script type="module" src="/static/js/app.js"></script>
 </head>
 <body>
-
-<header>
-  <h1>Quick Commerce</h1>
-  <div class="login">
-    <span id="loggedOut">
-      <input id="email" type="email" placeholder="Email" value="test@example.com">
-      <input id="password" type="password" placeholder="Password">
-      <button class="light" id="loginBtn">Login</button>
-    </span>
-    <span id="loggedIn" style="display:none">
-      <span id="who"></span>
-      <button class="light" id="logoutBtn">Logout</button>
-    </span>
+<a class="skip" href="#main">Skip to products</a>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#/" aria-label="QuickKart home">Quick<span>Kart</span></a>
+    <button class="place" type="button" data-action="location">
+      <span class="place-eta" id="eta">Delivery estimate</span>
+      <span class="place-name"><span id="placeName">Select location</span><svg aria-hidden="true"><use href="#i-down"/></svg></span>
+    </button>
+    <form class="search" id="searchForm" role="search">
+      <svg aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="searchInput" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" maxlength="100"
+             placeholder="Search for milk, fruits, snacks" aria-label="Search products"
+             role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list">
+      <button type="button" class="icon-btn" id="searchClear" data-action="clear-search" aria-label="Clear search" hidden><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      <ul id="suggestions" role="listbox" aria-label="Suggestions" hidden></ul>
+    </form>
+    <nav class="top-nav" aria-label="Account">
+      <a href="#/orders">Orders</a>
+      <a href="#/account" id="accountLink">Login</a>
+      <a class="cart-btn" href="#/cart"><svg aria-hidden="true"><use href="#i-cart"/></svg><span id="cartLabel">Cart</span></a>
+    </nav>
   </div>
 </header>
 
-<div id="msg"></div>
+<main id="main" tabindex="-1"></main>
 
-<main>
-  <section class="left">
-    <div class="search">
-      <input id="q" placeholder="Search products (name starts with...)">
-      <button id="searchBtn">Search</button>
-      <button class="light" id="clearBtn" style="border:1px solid #0c831f">Clear</button>
-    </div>
-    <div id="products"></div>
-    <div class="pager">
-      <button id="prevBtn">Prev</button>
-      <span id="pageNo">Page 1</span>
-      <button id="nextBtn">Next</button>
-    </div>
-  </section>
+<footer class="foot">
+  <div class="foot-in">
+    <div><span class="logo">Quick<span>Kart</span></span>
+      <p>A portfolio project. Nothing is delivered, and online payment is a test mode.</p></div>
+    <nav aria-label="Shop"><h2>Shop</h2><a href="#/">Home</a><a href="#/categories">All categories</a><a href="#/cart">Cart</a></nav>
+    <nav aria-label="Your account"><h2>Your account</h2><a href="#/account">Account and addresses</a><a href="#/orders">Orders</a></nav>
+    <nav aria-label="About"><h2>About</h2><a href="/docs">API documentation</a><a href="#/credits">Photo credits</a></nav>
+  </div>
+</footer>
 
-  <aside class="right">
-    <div class="card">
-      <h3>Cart</h3>
-      <div id="cart"></div>
-      <button id="orderBtn" style="margin-top:10px;width:100%">Place order</button>
-    </div>
-    <div class="card">
-      <h3>My orders</h3>
-      <button id="ordersBtn" class="light" style="border:1px solid #0c831f">Load my orders</button>
-      <div id="orders" style="margin-top:10px"></div>
-    </div>
-  </aside>
-</main>
+<a class="cart-bar" id="cartBar" href="#/cart" hidden></a>
+<nav class="tabs" aria-label="Main">
+  <a href="#/" data-tab=""><svg aria-hidden="true"><use href="#i-home"/></svg>Home</a>
+  <a href="#/categories" data-tab="categories"><svg aria-hidden="true"><use href="#i-grid"/></svg>Categories</a>
+  <a href="#/orders" data-tab="orders"><svg aria-hidden="true"><use href="#i-bag"/></svg>Orders</a>
+  <a href="#/account" data-tab="account"><svg aria-hidden="true"><use href="#i-user"/></svg>Account</a>
+</nav>
 
-<script>
-  const PAGE_SIZE = 12;
-  let token = "";
-  let page = 1;
-  let cart = [];            // list of {product_id, name, quantity}
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
 
-  try { token = sessionStorage.getItem("token") || ""; } catch (e) {}
-
-  const $ = (id) => document.getElementById(id);
-
-  function show(text, ok) {
-    const box = $("msg");
-    box.textContent = text;
-    box.className = ok ? "ok" : "err";
-  }
-
-  // One helper for every API call
-  async function call(path, options) {
-    options = options || {};
-    const headers = { "Content-Type": "application/json" };
-    if (token) headers["Authorization"] = "Bearer " + token;
-    const res = await fetch(path, Object.assign({}, options, { headers: headers }));
-    let data = null;
-    try { data = await res.json(); } catch (e) {}
-    if (!res.ok) {
-      let detail = data && data.detail ? data.detail : res.statusText;
-      if (typeof detail !== "string") detail = JSON.stringify(detail);
-      throw new Error(res.status + ": " + detail);
-    }
-    return data;
-  }
-
-  // ---------- Login ----------
-  function updateLoginUI() {
-    $("loggedOut").style.display = token ? "none" : "inline";
-    $("loggedIn").style.display = token ? "inline" : "none";
-    $("who").textContent = token ? "Logged in  " : "";
-  }
-
-  async function login() {
-    try {
-      const data = await call("/login", {
-        method: "POST",
-        body: JSON.stringify({ email: $("email").value.trim(), password: $("password").value })
-      });
-      token = data.access_token;
-      try { sessionStorage.setItem("token", token); } catch (e) {}
-      $("password").value = "";
-      updateLoginUI();
-      show("Login successful", true);
-    } catch (e) { show(e.message, false); }
-  }
-
-  function logout() {
-    token = "";
-    try { sessionStorage.removeItem("token"); } catch (e) {}
-    updateLoginUI();
-    $("orders").textContent = "";
-    show("Logged out", true);
-  }
-
-  // ---------- Products ----------
-  async function loadProducts() {
-    const q = $("q").value.trim();
-    const path = q
-      ? "/products/search?q=" + encodeURIComponent(q) + "&page=" + page + "&limit=" + PAGE_SIZE
-      : "/products?page=" + page + "&limit=" + PAGE_SIZE;
-    try {
-      const list = await call(path);
-      const box = $("products");
-      box.textContent = "";
-      if (list.length === 0) {
-        box.textContent = "No products found.";
-      }
-      list.forEach(function (p) {
-        const card = document.createElement("div");
-        card.className = "card product";
-
-        const info = document.createElement("div");
-        const name = document.createElement("b");
-        name.textContent = p.product_name;
-        const meta = document.createElement("div");
-        meta.className = "muted";
-        meta.textContent = (p.category || "") + "  |  Rs " + p.price + "  |  Stock: " + p.stock;
-        info.appendChild(name);
-        info.appendChild(meta);
-
-        const buy = document.createElement("div");
-        const qty = document.createElement("input");
-        qty.type = "number"; qty.min = "1"; qty.value = "1"; qty.className = "qty";
-        const add = document.createElement("button");
-        add.textContent = "Add";
-        add.disabled = p.stock <= 0;
-        add.onclick = function () { addToCart(p, parseInt(qty.value, 10)); };
-        buy.appendChild(qty);
-        buy.appendChild(add);
-
-        card.appendChild(info);
-        card.appendChild(buy);
-        box.appendChild(card);
-      });
-      $("pageNo").textContent = "Page " + page;
-      $("prevBtn").disabled = page <= 1;
-      $("nextBtn").disabled = list.length < PAGE_SIZE;
-    } catch (e) { show(e.message, false); }
-  }
-
-  // ---------- Cart ----------
-  function addToCart(p, quantity) {
-    if (!quantity || quantity < 1) { show("Enter a quantity of 1 or more", false); return; }
-    const found = cart.find(function (c) { return c.product_id === p.product_id; });
-    if (found) found.quantity += quantity;
-    else cart.push({ product_id: p.product_id, name: p.product_name, quantity: quantity });
-    renderCart();
-    show(p.product_name + " added to cart", true);
-  }
-
-  function renderCart() {
-    const box = $("cart");
-    box.textContent = "";
-    if (cart.length === 0) { box.textContent = "Cart is empty."; return; }
-    cart.forEach(function (c, index) {
-      const row = document.createElement("div");
-      row.className = "row";
-      const label = document.createElement("span");
-      label.textContent = c.name + "  x " + c.quantity;
-      const del = document.createElement("button");
-      del.className = "red"; del.textContent = "X";
-      del.onclick = function () { cart.splice(index, 1); renderCart(); };
-      row.appendChild(label);
-      row.appendChild(del);
-      box.appendChild(row);
-    });
-  }
-
-  async function placeOrder() {
-    if (!token) { show("Please login first", false); return; }
-    if (cart.length === 0) { show("Cart is empty", false); return; }
-    try {
-      const items = cart.map(function (c) {
-        return { product_id: c.product_id, quantity: c.quantity };
-      });
-      const data = await call("/orders", { method: "POST", body: JSON.stringify({ items: items }) });
-      cart = [];
-      renderCart();
-      show("Order placed. Order id: " + data.order_id, true);
-      loadProducts();   // stock has changed
-      loadOrders();
-    } catch (e) { show(e.message, false); }
-  }
-
-  // ---------- My orders ----------
-  async function loadOrders() {
-    if (!token) { show("Please login first", false); return; }
-    try {
-      const list = await call("/my-orders");
-      const box = $("orders");
-      box.textContent = "";
-      if (list.length === 0) box.textContent = "No orders yet.";
-      list.forEach(function (o) {
-        const row = document.createElement("div");
-        row.className = "row";
-        row.textContent = "#" + o.order_id + "  -  " + o.status;
-        box.appendChild(row);
-      });
-    } catch (e) { show(e.message, false); }
-  }
-
-  // ---------- Buttons ----------
-  $("loginBtn").onclick = login;
-  $("logoutBtn").onclick = logout;
-  $("searchBtn").onclick = function () { page = 1; loadProducts(); };
-  $("clearBtn").onclick = function () { $("q").value = ""; page = 1; loadProducts(); };
-  $("prevBtn").onclick = function () { if (page > 1) { page--; loadProducts(); } };
-  $("nextBtn").onclick = function () { page++; loadProducts(); };
-  $("orderBtn").onclick = placeOrder;
-  $("ordersBtn").onclick = loadOrders;
-  $("q").addEventListener("keydown", function (e) {
-    if (e.key === "Enter") { page = 1; loadProducts(); }
-  });
-
-  updateLoginUI();
-  renderCart();
-  loadProducts();
-</script>
+<!-- Icon shapes: Lucide (ISC licence) -->
+<svg hidden>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
 </body>
 </html>
