@@ -136,7 +136,11 @@ def web_page():
             detail=f"Frontend file not found: {html_file}"
         )
 
-    return FileResponse(html_file, media_type="text/html")
+    return FileResponse(
+        html_file,
+        media_type="text/html",
+        headers={"Cache-Control": "no-store"}
+    )
 
 
 # ---------- CUSTOMERS ----------
@@ -146,25 +150,6 @@ def get_customers(
     admin: models.Customer = Depends(require_admin)
 ):
     return db.query(models.Customer).all()
-@app.get("/app", include_in_schema=False)
-def serve_quickkart():
-    html_file = (
-        Path(__file__).resolve().parents[2]
-        / "frontend"
-        / "index.html"
-    )
-
-    if not html_file.is_file():
-        raise HTTPException(
-            status_code=404,
-            detail=f"Frontend missing: {html_file}"
-        )
-
-    return FileResponse(
-        str(html_file),
-        media_type="text/html",
-        headers={"Cache-Control": "no-store"}
-    )
 
 
 # ---------- SIGNUP ----------
@@ -190,6 +175,7 @@ def signup(
     customer = models.Customer(
         customer_name=data.customer_name,
         email=data.email,
+        city=data.city,
         age=data.age,
         password_hash=auth.hash_password(data.password),
         role="customer"
@@ -583,7 +569,8 @@ def create_order(
         db.add(order)
         db.flush()
 
-        for item in data.items:
+        # Lock products in one fixed order, so two orders cannot block each other
+        for item in sorted(data.items, key=lambda i: i.product_id):
 
             if item.quantity <= 0:
                 raise HTTPException(
@@ -659,11 +646,31 @@ def my_orders(
         .all()
     )
 
+    # Order items do not store the price paid, so totals use the current product price
+    totals = dict(
+        db.query(
+            models.OrderItem.order_id,
+            func.sum(models.OrderItem.quantity * models.Product.price)
+        )
+        .join(
+            models.Product,
+            models.OrderItem.product_id == models.Product.product_id
+        )
+        .join(
+            models.Order,
+            models.OrderItem.order_id == models.Order.order_id
+        )
+        .filter(models.Order.customer_id == current.customer_id)
+        .group_by(models.OrderItem.order_id)
+        .all()
+    )
+
     return [
         {
             "order_id": order.order_id,
             "status": order.status,
-            "created_at": order.created_at
+            "created_at": order.created_at,
+            "total_amount": round(totals.get(order.order_id, 0), 2)
         }
         for order in orders
     ]

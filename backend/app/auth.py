@@ -14,6 +14,8 @@ from .database import get_db
 load_dotenv()
 
 SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY:
+    raise RuntimeError("SECRET_KEY is not set. Add it to the .env file (see .env.example).")
 ALGORITHM = "HS256"
 TOKEN_MINUTES = 60
 
@@ -25,7 +27,11 @@ def hash_password(password: str) -> str:
 
 
 def verify_password(password: str, hashed: str) -> bool:
-    return bcrypt.checkpw(password.encode(), hashed.encode())
+    data = password.encode()
+    # bcrypt raises an error above 72 bytes; no saved password can be that long
+    if len(data) > 72:
+        return False
+    return bcrypt.checkpw(data, hashed.encode())
 
 
 def create_token(customer_id: int, role: str) -> str:

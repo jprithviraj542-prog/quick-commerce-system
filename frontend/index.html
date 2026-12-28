@@ -133,7 +133,11 @@ async function api(path, options = {}) {
  const raw = await response.text();
  let data = {};
  try { data = raw ? JSON.parse(raw) : {}; } catch { data = {detail:raw}; }
- if (!response.ok) throw new Error(data.detail || data.message || `Request failed (${response.status})`);
+ if (!response.ok) {
+  // Validation errors (422) arrive as a list; show their messages instead of "[object Object]"
+  const detail = Array.isArray(data.detail) ? data.detail.map(d => /^Value error, /.test(d.msg) ? d.msg.slice(13) : `${(d.loc || []).slice(-1)[0] ?? ""}: ${d.msg}`).join(". ") : data.detail;
+  throw new Error(detail || data.message || `Request failed (${response.status})`);
+ }
  return data;
 }
 function hidePanels(){["accountPanel","cartPanel","ordersPanel"].forEach(id=>$(id).classList.remove("show"));}
@@ -172,15 +176,13 @@ function normaliseProduct(p){
 async function loadProducts(){
  $("loadStatus").textContent="Loading products...";
  try{
-  let d=await api("/products?page=1&limit=100");
-  let list=Array.isArray(d)?d:(d.items||d.products||d.results||d.data||[]);
-  if(!Array.isArray(list))throw new Error("Unexpected products response format.");
-  // If backend has more than 100 products, continue with paginated pages.
-  const totalPages=Number(d.total_pages||d.pages||1);
-  for(let page=2;page<=Math.min(totalPages,30);page++){
-   const more=await api(`/products?page=${page}&limit=100`);
-   const arr=Array.isArray(more)?more:(more.items||more.products||more.results||more.data||[]);
-   if(Array.isArray(arr))list.push(...arr);
+  // The server sends at most 50 products per page: keep asking until a page is not full.
+  const limit=50,list=[];
+  for(let page=1;page<=200;page++){
+   const rows=await api(`/products?page=${page}&limit=${limit}`);
+   if(!Array.isArray(rows))throw new Error("Unexpected products response format.");
+   list.push(...rows);
+   if(rows.length<limit)break;
   }
   const seen=new Set();
   allProducts=list.map(normaliseProduct).filter(p=>p.id!==undefined&&p.id!==null).filter(p=>{const k=String(p.id);if(seen.has(k))return false;seen.add(k);return true;});
@@ -193,7 +195,7 @@ async function loadProducts(){
 }
 function renderCategories(){
  const cats=["All",...new Set(allProducts.map(p=>p.category).filter(Boolean))];
- $("categories").innerHTML=cats.map(c=>`<button class="cat ${c===selectedCategory?"active":""}" onclick="selectCategory('${esc(c).replace(/'/g,"&#39;")}')">${c==="All"?"🛍️":categoryEmoji(c)} ${esc(c)}</button>`).join("");
+ $("categories").innerHTML=cats.map(c=>`<button class="cat ${c===selectedCategory?"active":""}" data-category="${esc(c)}" onclick="selectCategory(this.dataset.category)">${c==="All"?"🛍️":categoryEmoji(c)} ${esc(c)}</button>`).join("");
 }
 function selectCategory(c){selectedCategory=c;renderCategories();applyFilters();}
 function applyFilters(){

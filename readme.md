@@ -1,37 +1,54 @@
 # Quick Commerce System
 
-A grocery delivery backend built with FastAPI and PostgreSQL.
+A grocery ordering app: a FastAPI and PostgreSQL backend with a simple web shop.
 
 ## Features
-- Customer management (add and list customers)
-- Product management (add and list products)
-- Health check endpoint
-- Interactive API docs with Swagger UI
+- **Accounts:** sign-up and login with bcrypt passwords and JWT tokens (60 minutes), with customer and admin roles
+- **Products:** pages, name search and a 30-second cache
+- **Cart:** saved in the database, with stock checks
+- **Orders:** stock is locked while ordering, so two buyers cannot buy the last item. If one item fails, nothing is saved.
+- **Order status:** placed, packed, out for delivery, delivered. Cancelling returns the stock.
+- **Rate limits:** 5 login tries and 10 orders per minute
 
-## Tech Stack
-- Python 3.12
-- FastAPI
-- PostgreSQL + pgAdmin 4
-- SQLAlchemy
-- Pydantic
+## Setup (Windows)
+1. `python -m venv venv`, then `.\venv\Scripts\Activate.ps1`
+2. `python -m pip install -r requirements.txt`
+3. Create a PostgreSQL database named `quick_commerce`.
+4. Copy `.env.example` to `.env` and fill it in. `SECRET_KEY` must be a long random text.
+5. `uvicorn backend.app.main:app --reload`
+6. Open http://127.0.0.1:8000/app for the shop, or http://127.0.0.1:8000/docs for the API.
 
-## Setup
-1. Clone the repo and open the folder.
-2. Create a virtual environment: python -m venv venv
-3. Activate it: .\venv\Scripts\Activate.ps1
-4. Install packages: python -m pip install -r requirements.txt
-5. Create a .env file with DB_USER, DB_PASSWORD, DB_HOST, DB_PORT and DB_NAME.
-6. Create a database named quick_commerce in pgAdmin.
-7. Run the server: uvicorn backend.app.main:app --reload
-8. Open http://127.0.0.1:8000/docs
+New accounts are customers. To make an admin, run this in the database:
+```sql
+UPDATE customers SET role = 'admin' WHERE email = 'you@example.com';
+```
 
-## API Endpoints
-- GET / : welcome message
-- GET /health : health check
-- GET /customers : list customers
-- POST /customers : add a customer
-- GET /products : list products
-- POST /products : add a product
+## API
+| Endpoint | Who |
+|---|---|
+| `POST /signup`, `POST /login` | Everyone |
+| `GET /products`, `GET /products/search?q=` | Everyone |
+| `GET /me`, `GET /my-orders`, `GET /orders/{id}` | Logged in (own orders only) |
+| `GET /cart`, `POST /cart/items`, `PATCH` or `DELETE /cart/items/{id}`, `DELETE /cart` | Logged in |
+| `POST /orders` | Logged in |
+| `POST /products`, `GET /customers`, `PATCH /orders/{id}/status` | Admin |
+
+## Tests
+The tests **delete everything** in their database, so they only accept a local one with `test` in its name.
+```powershell
+python -m pip install -r requirements-dev.txt
+$env:TEST_DATABASE_URL="postgresql://postgres:<password>@localhost:5432/quick_commerce_test"
+python -m pytest tests
+```
+
+## Limitations
+- No online payment or delivery tracking.
+- An order does not store the price paid, so its total uses the current product price.
+- The cache and rate limits live in memory, so they work for one server process only.
+- Product photos come from Open Food Facts, which receives the product names.
+
+## Tech stack
+Python 3.12, FastAPI, SQLAlchemy, PostgreSQL, Pydantic, HTML and JavaScript
 
 ## Author
 Prithviraj Vikas Jadhav
