@@ -3,269 +3,310 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quick Commerce</title>
+<title>QuickKart — Groceries in minutes</title>
 <style>
-  * { box-sizing: border-box; }
-  body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
-  header { background: #0c831f; color: #fff; padding: 14px 20px; display: flex;
-           justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-  header h1 { margin: 0; font-size: 22px; }
-  .login input { padding: 7px; border: none; border-radius: 4px; margin-right: 4px; }
-  button { background: #0c831f; color: #fff; border: none; padding: 8px 14px;
-           border-radius: 4px; cursor: pointer; font-size: 14px; }
-  button.light { background: #fff; color: #0c831f; }
-  button.red { background: #d93025; }
-  button:disabled { opacity: 0.5; cursor: not-allowed; }
-  #msg { padding: 10px 20px; font-size: 14px; display: none; }
-  #msg.ok { background: #e6f4ea; color: #137333; display: block; }
-  #msg.err { background: #fce8e6; color: #c5221f; display: block; }
-  main { display: flex; gap: 20px; padding: 20px; flex-wrap: wrap; }
-  .left { flex: 2; min-width: 300px; }
-  .right { flex: 1; min-width: 260px; }
-  .card { background: #fff; border-radius: 8px; padding: 14px; margin-bottom: 12px;
-          box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-  .product { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-  .product b { font-size: 16px; }
-  .muted { color: #666; font-size: 13px; }
-  .search { display: flex; gap: 8px; margin-bottom: 12px; }
-  .search input { flex: 1; padding: 9px; border: 1px solid #ccc; border-radius: 4px; }
-  .qty { width: 55px; padding: 6px; }
-  .pager { display: flex; gap: 10px; align-items: center; }
-  .row { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; }
+:root{--green:#0c831f;--dark:#173b24;--light:#f5f8f4;--orange:#ff8a00;--muted:#66736a;--line:#e6ece6;--red:#c62828}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#f7f8f7;color:#202820}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{max-width:1200px;margin:auto;padding:13px 18px;display:flex;align-items:center;gap:18px}
+.logo{font-size:25px;font-weight:900;color:var(--green);white-space:nowrap}.logo span{color:var(--orange)}
+.location{font-size:12px;color:var(--muted);min-width:100px}.location b{display:block;color:#26352a;font-size:14px}
+.search{flex:1;display:flex;background:#f3f5f3;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.search input{width:100%;border:0;background:transparent;padding:12px;outline:none}.search button{background:var(--green);color:#fff;padding:0 17px}
+.navbtn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-weight:700;color:#26352a;white-space:nowrap}
+.cartnav{background:var(--green);color:#fff;border-radius:10px;padding:11px 15px;font-weight:800;white-space:nowrap}
+.wrap{max-width:1200px;margin:22px auto;padding:0 18px}
+.hero{background:linear-gradient(110deg,#e8f6e8,#fff2df);border-radius:18px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}
+.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.1;margin:0 0 10px;color:var(--dark)}.hero p{color:#526052;margin:0 0 18px}
+.primary{background:var(--green);color:#fff;border-radius:10px;padding:12px 18px;font-weight:800}
+.hero-art{font-size:75px;white-space:nowrap}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 14px}
+.sectionhead h2{margin:0;font-size:22px}.muted{color:var(--muted);font-size:13px}
+.categories{display:flex;gap:10px;overflow:auto;padding:2px 0 8px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 15px;white-space:nowrap;font-weight:700;color:#435044}
+.cat.active{background:#e8f5e9;color:var(--green);border-color:#a8d5ad}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0}
+.toolbar select{border:1px solid var(--line);background:#fff;padding:9px;border-radius:9px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0;display:flex;flex-direction:column;box-shadow:0 2px 8px #15251508}
+.photo{height:155px;border-radius:10px;background:#f3f7f1;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px}
+.photo img{width:100%;height:100%;object-fit:contain}.placeholder{font-size:52px;text-align:center}
+.pname{font-weight:800;line-height:1.3;min-height:38px}.pcat{font-size:12px;color:var(--muted);margin:5px 0}
+.pbottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:10px}
+.price{font-size:17px;font-weight:900}.stock{font-size:11px;color:var(--muted)}
+.add{background:#fff;border:1px solid var(--green);color:var(--green);font-weight:900;border-radius:8px;padding:8px 14px}
+.add:hover{background:#eaf6eb}.add:disabled{opacity:.45;cursor:not-allowed}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;margin:18px 0;display:none}
+.panel.show{display:block}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.close{background:#f1f3f1;border-radius:8px;padding:7px 11px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;margin:5px 0 10px}
+.cartrow{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.qty{display:flex;align-items:center;gap:9px}.qty button{background:#edf5ed;color:var(--green);font-weight:900;border-radius:6px;width:28px;height:28px}
+.remove{background:none;color:var(--red);font-size:12px}.notice{padding:10px 12px;border-radius:9px;background:#f1f6f1;color:#39513b;margin:10px 0;font-size:13px}
+.error{background:#fff0ef;color:#9d2520}.empty{text-align:center;padding:28px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:12px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.secondary{background:#f1f4f1;color:#314333;border-radius:9px;padding:10px 13px;font-weight:700}
+footer{text-align:center;color:var(--muted);padding:30px 12px;font-size:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.location{display:none}}
+@media(max-width:620px){.nav{flex-wrap:wrap;gap:9px}.logo{font-size:22px}.search{order:3;flex-basis:100%}.navbtn{padding:9px}.hero{padding:22px}.hero-art{font-size:48px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:125px}.wrap{padding:0 12px}.formgrid{grid-template-columns:1fr}.cartrow{grid-template-columns:1fr auto}.cartrow .remove{grid-column:1/-1;text-align:left}}
 </style>
 </head>
 <body>
-
-<header>
-  <h1>Quick Commerce</h1>
-  <div class="login">
-    <span id="loggedOut">
-      <input id="email" type="email" placeholder="Email" value="test@example.com">
-      <input id="password" type="password" placeholder="Password">
-      <button class="light" id="loginBtn">Login</button>
-    </span>
-    <span id="loggedIn" style="display:none">
-      <span id="who"></span>
-      <button class="light" id="logoutBtn">Logout</button>
-    </span>
-  </div>
+<header class="top">
+ <nav class="nav">
+  <div class="logo">Quick<span>Kart</span></div>
+  <div class="location"><b>Delivering to</b>Your location</div>
+  <div class="search"><input id="searchInput" placeholder="Search for milk, fruits, snacks..." aria-label="Search products"><button onclick="applyFilters()">Search</button></div>
+  <button class="navbtn" onclick="toggleAccount()">Account</button>
+  <button class="navbtn" onclick="showOrders()">Orders</button>
+  <button class="cartnav" onclick="showCart()">Cart (<span id="cartCount">0</span>)</button>
+ </nav>
 </header>
 
-<div id="msg"></div>
+<main class="wrap">
+ <section class="hero">
+  <div><h1>Groceries delivered<br>to your doorstep.</h1><p>Fresh essentials, everyday value, all in one place.</p><button class="primary" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">Shop now</button></div>
+  <div class="hero-art" aria-hidden="true">🛒 🥦 🍎</div>
+ </section>
 
-<main>
-  <section class="left">
-    <div class="search">
-      <input id="q" placeholder="Search products (name starts with...)">
-      <button id="searchBtn">Search</button>
-      <button class="light" id="clearBtn" style="border:1px solid #0c831f">Clear</button>
-    </div>
-    <div id="products"></div>
-    <div class="pager">
-      <button id="prevBtn">Prev</button>
-      <span id="pageNo">Page 1</span>
-      <button id="nextBtn">Next</button>
-    </div>
-  </section>
+ <section id="accountPanel" class="panel">
+  <div class="panelhead"><h2 id="accountTitle">Login to QuickKart</h2><button class="close" onclick="hidePanels()">Close</button></div>
+  <div id="loginBox">
+   <div class="formgrid"><label>Email<input class="field" id="loginEmail" type="email" autocomplete="username" placeholder="you@example.com"></label><label>Password<input class="field" id="loginPassword" type="password" autocomplete="current-password" placeholder="Password"></label></div>
+   <div class="actions"><button class="primary" onclick="login()">Login</button><button class="secondary" onclick="showSignup()">Create account</button></div>
+  </div>
+  <div id="signupBox" style="display:none">
+   <div class="formgrid"><label>Full name<input class="field" id="signupName" placeholder="Your name"></label><label>City<input class="field" id="signupCity" placeholder="Your city"></label><label>Email<input class="field" id="signupEmail" type="email" placeholder="you@example.com"></label><label>Password<input class="field" id="signupPassword" type="password" placeholder="Create password"></label></div>
+   <div class="actions"><button class="primary" onclick="signup()">Create account</button><button class="secondary" onclick="showLogin()">Back to login</button></div>
+  </div>
+  <div id="loggedBox" style="display:none"><p id="userInfo"></p><div class="actions"><button class="secondary" onclick="logout()">Logout</button><button class="secondary" onclick="showCart()">View cart</button></div></div>
+  <div id="accountStatus" class="notice" role="status"></div>
+ </section>
 
-  <aside class="right">
-    <div class="card">
-      <h3>Cart</h3>
-      <div id="cart"></div>
-      <button id="orderBtn" style="margin-top:10px;width:100%">Place order</button>
-    </div>
-    <div class="card">
-      <h3>My orders</h3>
-      <button id="ordersBtn" class="light" style="border:1px solid #0c831f">Load my orders</button>
-      <div id="orders" style="margin-top:10px"></div>
-    </div>
-  </aside>
+ <section id="cartPanel" class="panel">
+  <div class="panelhead"><h2>Your cart</h2><button class="close" onclick="hidePanels()">Close</button></div>
+  <div id="cartStatus" class="notice">Your cart items will appear here.</div>
+  <div id="cartItems"></div>
+  <div class="panelhead"><strong id="cartTotal">Total: ₹0.00</strong><div class="actions"><button class="secondary" onclick="clearCart()">Clear cart</button><button class="primary" onclick="checkout()">Place order</button></div></div>
+ </section>
+
+ <section id="ordersPanel" class="panel">
+  <div class="panelhead"><h2>My orders</h2><button class="close" onclick="hidePanels()">Close</button></div>
+  <div id="ordersContent"></div>
+ </section>
+
+ <section id="productsSection">
+  <div class="sectionhead"><h2>Shop by category</h2><span class="muted" id="productCount">Loading products...</span></div>
+  <div id="categories" class="categories"></div>
+  <div class="toolbar"><strong>All products</strong><select id="sortSelect" onchange="applyFilters()"><option value="default">Sort: Recommended</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="name">Name: A to Z</option></select></div>
+  <div id="productGrid" class="grid"><div class="empty">Loading products...</div></div>
+  <div id="loadStatus" class="notice" role="status">Connecting to QuickKart...</div>
+ </section>
 </main>
+<footer>QuickKart • Fresh essentials, delivered simply.</footer>
 
 <script>
-  const PAGE_SIZE = 12;
-  let token = "";
-  let page = 1;
-  let cart = [];            // list of {product_id, name, quantity}
-
-  try { token = sessionStorage.getItem("token") || ""; } catch (e) {}
-
-  const $ = (id) => document.getElementById(id);
-
-  function show(text, ok) {
-    const box = $("msg");
-    box.textContent = text;
-    box.className = ok ? "ok" : "err";
+"use strict";
+const API_BASE = "";
+const $ = id => document.getElementById(id);
+const money = n => "₹" + Number(n || 0).toFixed(2);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let token = localStorage.getItem("quickkart_token") || sessionStorage.getItem("quickkart_token") || "";
+let allProducts = [], filteredProducts = [], selectedCategory = "All", cartData = null;
+const imageCache = new Map();
+const categoryEmoji = name => {
+ const s = String(name || "").toLowerCase();
+ if (/fruit/.test(s)) return "🍎";
+ if (/vegetable|veggie/.test(s)) return "🥦";
+ if (/dairy|milk|egg/.test(s)) return "🥛";
+ if (/bakery|bread/.test(s)) return "🍞";
+ if (/snack|chips|chocolate/.test(s)) return "🍪";
+ if (/drink|beverage|juice/.test(s)) return "🧃";
+ if (/personal|care|beauty/.test(s)) return "🧴";
+ return "🛍️";
+};
+async function api(path, options = {}) {
+ const headers = {"Content-Type":"application/json", ...(options.headers || {})};
+ if (token) headers.Authorization = "Bearer " + token;
+ const response = await fetch(API_BASE + path, {...options, headers});
+ const raw = await response.text();
+ let data = {};
+ try { data = raw ? JSON.parse(raw) : {}; } catch { data = {detail:raw}; }
+ if (!response.ok) throw new Error(data.detail || data.message || `Request failed (${response.status})`);
+ return data;
+}
+function hidePanels(){["accountPanel","cartPanel","ordersPanel"].forEach(id=>$(id).classList.remove("show"));}
+function toggleAccount(){hidePanels();$("accountPanel").classList.add("show");updateAccountUI();$("accountPanel").scrollIntoView({behavior:"smooth",block:"nearest"});}
+function showLogin(){ $("loginBox").style.display="block";$("signupBox").style.display="none";$("loggedBox").style.display="none";$("accountTitle").textContent="Login to QuickKart"; }
+function showSignup(){ $("loginBox").style.display="none";$("signupBox").style.display="block";$("loggedBox").style.display="none";$("accountTitle").textContent="Create your account"; }
+function updateAccountUI(){
+ const logged=!!token;
+ $("loginBox").style.display=logged?"none":"block";
+ $("signupBox").style.display="none";
+ $("loggedBox").style.display=logged?"block":"none";
+ $("accountTitle").textContent=logged?"My account":"Login to QuickKart";
+}
+function setToken(value){token=value||"";if(token){localStorage.setItem("quickkart_token",token);sessionStorage.setItem("quickkart_token",token);}else{localStorage.removeItem("quickkart_token");sessionStorage.removeItem("quickkart_token");}updateAccountUI();}
+async function login(){
+ const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
+ if(!email||!password){$("accountStatus").textContent="Enter email and password.";return;}
+ $("accountStatus").textContent="Logging in...";
+ try{const d=await api("/login",{method:"POST",body:JSON.stringify({email,password})});setToken(d.access_token||d.token);if(!token)throw new Error("Login response did not include an access token.");$("accountStatus").textContent="Login successful.";await loadMe();await refreshCart();}catch(e){$("accountStatus").textContent=e.message;}
+}
+async function signup(){
+ const customer_name=$("signupName").value.trim(),city=$("signupCity").value.trim(),email=$("signupEmail").value.trim(),password=$("signupPassword").value;
+ if(!customer_name||!email||!password){$("accountStatus").textContent="Name, email and password are required.";return;}
+ $("accountStatus").textContent="Creating account...";
+ try{await api("/signup",{method:"POST",body:JSON.stringify({customer_name,city,email,password})});$("accountStatus").textContent="Account created. Please log in.";showLogin();$("loginEmail").value=email;}catch(e){$("accountStatus").textContent=e.message;}
+}
+async function loadMe(){
+ if(!token)return;
+ try{const d=await api("/me");$("userInfo").textContent="Signed in as "+(d.customer_name||d.name||d.email||"customer");}
+ catch(e){setToken("");$("accountStatus").textContent="Your session expired. Please log in again.";}
+}
+function logout(){setToken("");cartData=null;renderCart();$("accountStatus").textContent="You have logged out.";updateCartCount();}
+function normaliseProduct(p){
+ return {id:p.product_id??p.id??p.id_product,name:p.product_name??p.name??p.title??"Unnamed product",category:p.category??"Other",price:Number(p.price??0),stock:Number(p.stock??p.quantity??0)};
+}
+async function loadProducts(){
+ $("loadStatus").textContent="Loading products...";
+ try{
+  let d=await api("/products?page=1&limit=100");
+  let list=Array.isArray(d)?d:(d.items||d.products||d.results||d.data||[]);
+  if(!Array.isArray(list))throw new Error("Unexpected products response format.");
+  // If backend has more than 100 products, continue with paginated pages.
+  const totalPages=Number(d.total_pages||d.pages||1);
+  for(let page=2;page<=Math.min(totalPages,30);page++){
+   const more=await api(`/products?page=${page}&limit=100`);
+   const arr=Array.isArray(more)?more:(more.items||more.products||more.results||more.data||[]);
+   if(Array.isArray(arr))list.push(...arr);
   }
-
-  // One helper for every API call
-  async function call(path, options) {
-    options = options || {};
-    const headers = { "Content-Type": "application/json" };
-    if (token) headers["Authorization"] = "Bearer " + token;
-    const res = await fetch(path, Object.assign({}, options, { headers: headers }));
-    let data = null;
-    try { data = await res.json(); } catch (e) {}
-    if (!res.ok) {
-      let detail = data && data.detail ? data.detail : res.statusText;
-      if (typeof detail !== "string") detail = JSON.stringify(detail);
-      throw new Error(res.status + ": " + detail);
-    }
-    return data;
+  const seen=new Set();
+  allProducts=list.map(normaliseProduct).filter(p=>p.id!==undefined&&p.id!==null).filter(p=>{const k=String(p.id);if(seen.has(k))return false;seen.add(k);return true;});
+  renderCategories();applyFilters();
+  $("loadStatus").textContent=`Loaded ${allProducts.length} products.`;
+ }catch(e){
+  $("loadStatus").textContent="Could not load products: "+e.message;
+  if(!allProducts.length)$("productGrid").innerHTML='<div class="empty">Products could not be loaded. Check that the FastAPI server is running and /products works.</div>';
+ }
+}
+function renderCategories(){
+ const cats=["All",...new Set(allProducts.map(p=>p.category).filter(Boolean))];
+ $("categories").innerHTML=cats.map(c=>`<button class="cat ${c===selectedCategory?"active":""}" onclick="selectCategory('${esc(c).replace(/'/g,"&#39;")}')">${c==="All"?"🛍️":categoryEmoji(c)} ${esc(c)}</button>`).join("");
+}
+function selectCategory(c){selectedCategory=c;renderCategories();applyFilters();}
+function applyFilters(){
+ const q=$("searchInput").value.trim().toLowerCase();
+ filteredProducts=allProducts.filter(p=>(selectedCategory==="All"||p.category===selectedCategory)&&(!q||(p.name+" "+p.category).toLowerCase().includes(q)));
+ const sort=$("sortSelect").value;
+ if(sort==="low")filteredProducts.sort((a,b)=>a.price-b.price);
+ if(sort==="high")filteredProducts.sort((a,b)=>b.price-a.price);
+ if(sort==="name")filteredProducts.sort((a,b)=>a.name.localeCompare(b.name));
+ $("productCount").textContent=`${filteredProducts.length} of ${allProducts.length} products`;
+ renderProducts();
+}
+function placeholderData(p){
+ const label=esc(p.name).slice(0,35);
+ const emoji=categoryEmoji(p.category);
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="500" height="360"><rect width="100%" height="100%" fill="#f1f7ef"/><text x="50%" y="43%" text-anchor="middle" font-size="105">${emoji}</text><text x="50%" y="75%" text-anchor="middle" font-family="Arial" font-size="23" fill="#29452d">${label}</text></svg>`;
+ return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
+}
+function renderProducts(){
+ if(!filteredProducts.length){$("productGrid").innerHTML='<div class="empty">No products found in this category.</div>';return;}
+ $("productGrid").innerHTML=filteredProducts.map(p=>`<article class="card">
+  <div class="photo"><img loading="lazy" alt="${esc(p.name)}" src="${placeholderData(p)}" data-product-id="${esc(p.id)}"></div>
+  <div class="pname">${esc(p.name)}</div><div class="pcat">${esc(p.category)}</div>
+  <div class="pbottom"><div><div class="price">${money(p.price)}</div><div class="stock">${p.stock>0?`${p.stock} in stock`:"Out of stock"}</div></div>
+  <button class="add" ${p.stock<=0?"disabled":""} onclick="addToCart(${Number(p.id)})">ADD</button></div>
+ </article>`).join("");
+ // Images are matched against the product name; only confident matches are used.
+ loadVisibleImages();
+}
+async function findProductImage(p){
+ const key=String(p.id);if(imageCache.has(key))return imageCache.get(key);
+ try{
+  const url="https://world.openfoodfacts.org/cgi/search.pl?search_terms="+encodeURIComponent(p.name)+"&search_simple=1&action=process&json=1&page_size=8&fields=product_name,image_front_url,image_url";
+  const res=await fetch(url);if(!res.ok)throw new Error("Image source unavailable");
+  const data=await res.json();const words=s=>String(s||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>2);
+  const target=words(p.name);
+  let best=null,bestScore=0;
+  for(const item of (data.products||[])){
+   const candidate=words(item.product_name);if(!candidate.length)continue;
+   const score=target.filter(w=>candidate.includes(w)).length/Math.max(target.length,1);
+   if(score>bestScore){bestScore=score;best=item.image_front_url||item.image_url||null;}
   }
-
-  // ---------- Login ----------
-  function updateLoginUI() {
-    $("loggedOut").style.display = token ? "none" : "inline";
-    $("loggedIn").style.display = token ? "inline" : "none";
-    $("who").textContent = token ? "Logged in  " : "";
-  }
-
-  async function login() {
-    try {
-      const data = await call("/login", {
-        method: "POST",
-        body: JSON.stringify({ email: $("email").value.trim(), password: $("password").value })
-      });
-      token = data.access_token;
-      try { sessionStorage.setItem("token", token); } catch (e) {}
-      $("password").value = "";
-      updateLoginUI();
-      show("Login successful", true);
-    } catch (e) { show(e.message, false); }
-  }
-
-  function logout() {
-    token = "";
-    try { sessionStorage.removeItem("token"); } catch (e) {}
-    updateLoginUI();
-    $("orders").textContent = "";
-    show("Logged out", true);
-  }
-
-  // ---------- Products ----------
-  async function loadProducts() {
-    const q = $("q").value.trim();
-    const path = q
-      ? "/products/search?q=" + encodeURIComponent(q) + "&page=" + page + "&limit=" + PAGE_SIZE
-      : "/products?page=" + page + "&limit=" + PAGE_SIZE;
-    try {
-      const list = await call(path);
-      const box = $("products");
-      box.textContent = "";
-      if (list.length === 0) {
-        box.textContent = "No products found.";
-      }
-      list.forEach(function (p) {
-        const card = document.createElement("div");
-        card.className = "card product";
-
-        const info = document.createElement("div");
-        const name = document.createElement("b");
-        name.textContent = p.product_name;
-        const meta = document.createElement("div");
-        meta.className = "muted";
-        meta.textContent = (p.category || "") + "  |  Rs " + p.price + "  |  Stock: " + p.stock;
-        info.appendChild(name);
-        info.appendChild(meta);
-
-        const buy = document.createElement("div");
-        const qty = document.createElement("input");
-        qty.type = "number"; qty.min = "1"; qty.value = "1"; qty.className = "qty";
-        const add = document.createElement("button");
-        add.textContent = "Add";
-        add.disabled = p.stock <= 0;
-        add.onclick = function () { addToCart(p, parseInt(qty.value, 10)); };
-        buy.appendChild(qty);
-        buy.appendChild(add);
-
-        card.appendChild(info);
-        card.appendChild(buy);
-        box.appendChild(card);
-      });
-      $("pageNo").textContent = "Page " + page;
-      $("prevBtn").disabled = page <= 1;
-      $("nextBtn").disabled = list.length < PAGE_SIZE;
-    } catch (e) { show(e.message, false); }
-  }
-
-  // ---------- Cart ----------
-  function addToCart(p, quantity) {
-    if (!quantity || quantity < 1) { show("Enter a quantity of 1 or more", false); return; }
-    const found = cart.find(function (c) { return c.product_id === p.product_id; });
-    if (found) found.quantity += quantity;
-    else cart.push({ product_id: p.product_id, name: p.product_name, quantity: quantity });
-    renderCart();
-    show(p.product_name + " added to cart", true);
-  }
-
-  function renderCart() {
-    const box = $("cart");
-    box.textContent = "";
-    if (cart.length === 0) { box.textContent = "Cart is empty."; return; }
-    cart.forEach(function (c, index) {
-      const row = document.createElement("div");
-      row.className = "row";
-      const label = document.createElement("span");
-      label.textContent = c.name + "  x " + c.quantity;
-      const del = document.createElement("button");
-      del.className = "red"; del.textContent = "X";
-      del.onclick = function () { cart.splice(index, 1); renderCart(); };
-      row.appendChild(label);
-      row.appendChild(del);
-      box.appendChild(row);
-    });
-  }
-
-  async function placeOrder() {
-    if (!token) { show("Please login first", false); return; }
-    if (cart.length === 0) { show("Cart is empty", false); return; }
-    try {
-      const items = cart.map(function (c) {
-        return { product_id: c.product_id, quantity: c.quantity };
-      });
-      const data = await call("/orders", { method: "POST", body: JSON.stringify({ items: items }) });
-      cart = [];
-      renderCart();
-      show("Order placed. Order id: " + data.order_id, true);
-      loadProducts();   // stock has changed
-      loadOrders();
-    } catch (e) { show(e.message, false); }
-  }
-
-  // ---------- My orders ----------
-  async function loadOrders() {
-    if (!token) { show("Please login first", false); return; }
-    try {
-      const list = await call("/my-orders");
-      const box = $("orders");
-      box.textContent = "";
-      if (list.length === 0) box.textContent = "No orders yet.";
-      list.forEach(function (o) {
-        const row = document.createElement("div");
-        row.className = "row";
-        row.textContent = "#" + o.order_id + "  -  " + o.status;
-        box.appendChild(row);
-      });
-    } catch (e) { show(e.message, false); }
-  }
-
-  // ---------- Buttons ----------
-  $("loginBtn").onclick = login;
-  $("logoutBtn").onclick = logout;
-  $("searchBtn").onclick = function () { page = 1; loadProducts(); };
-  $("clearBtn").onclick = function () { $("q").value = ""; page = 1; loadProducts(); };
-  $("prevBtn").onclick = function () { if (page > 1) { page--; loadProducts(); } };
-  $("nextBtn").onclick = function () { page++; loadProducts(); };
-  $("orderBtn").onclick = placeOrder;
-  $("ordersBtn").onclick = loadOrders;
-  $("q").addEventListener("keydown", function (e) {
-    if (e.key === "Enter") { page = 1; loadProducts(); }
-  });
-
-  updateLoginUI();
-  renderCart();
-  loadProducts();
+  const result=bestScore>=0.8?best:null;imageCache.set(key,result);return result;
+ }catch(e){imageCache.set(key,null);return null;}
+}
+async function loadVisibleImages(){
+ const imgs=[...document.querySelectorAll(".photo img[data-product-id]")];
+ for(const img of imgs){
+  const p=allProducts.find(x=>String(x.id)===img.dataset.productId);if(!p)continue;
+  const url=await findProductImage(p);
+  if(url&&img.isConnected)img.src=url;
+ }
+}
+async function addToCart(productId){
+ if(!token){toggleAccount();$("accountStatus").textContent="Please log in to add products to your server cart.";return;}
+ try{await api("/cart/items",{method:"POST",body:JSON.stringify({product_id:Number(productId),quantity:1})});await refreshCart();showCart();}
+ catch(e){alert("Could not add product: "+e.message);}
+}
+async function refreshCart(){
+ if(!token){cartData={items:[],total_items:0,total_amount:0};renderCart();return;}
+ try{cartData=await api("/cart");renderCart();}
+ catch(e){$("cartStatus").textContent="Cart could not be refreshed: "+e.message;$("cartStatus").classList.add("error");}
+}
+function updateCartCount(){
+ const items=cartData?.items||[];const count=cartData?.total_items??items.reduce((n,x)=>n+Number(x.quantity||0),0);
+ $("cartCount").textContent=count;
+}
+function renderCart(){
+ const items=cartData?.items||[];updateCartCount();
+ $("cartStatus").classList.remove("error");
+ if(!items.length){$("cartItems").innerHTML='<div class="empty">Your cart is empty.</div>';$("cartTotal").textContent="Total: ₹0.00";return;}
+ $("cartItems").innerHTML=items.map(i=>`<div class="cartrow"><div><b>${esc(i.product_name||i.name||"Product")}</b><div class="muted">${money(i.price)} each</div></div><div class="qty"><button onclick="changeQty(${Number(i.cart_item_id??i.id)},${Math.max(0,Number(i.quantity)-1)})">−</button><b>${Number(i.quantity)}</b><button onclick="changeQty(${Number(i.cart_item_id??i.id)},${Number(i.quantity)+1})">+</button></div><button class="remove" onclick="removeItem(${Number(i.cart_item_id??i.id)})">Remove</button></div>`).join("");
+ $("cartTotal").textContent="Total: "+money(cartData.total_amount??items.reduce((n,i)=>n+Number(i.price||0)*Number(i.quantity||0),0));
+}
+async function changeQty(id,quantity){
+ try{if(quantity<=0){await removeItem(id);return;}await api(`/cart/items/${id}`,{method:"PATCH",body:JSON.stringify({quantity})});await refreshCart();}
+ catch(e){alert("Could not update cart: "+e.message);}
+}
+async function removeItem(id){
+ try{await api(`/cart/items/${id}`,{method:"DELETE"});await refreshCart();}
+ catch(e){alert("Could not remove item: "+e.message);}
+}
+async function clearCart(){
+ if(!confirm("Clear all items from your cart?"))return;
+ try{await api("/cart",{method:"DELETE"});await refreshCart();}
+ catch(e){alert("Could not clear cart: "+e.message);}
+}
+function showCart(){hidePanels();$("cartPanel").classList.add("show");refreshCart();$("cartPanel").scrollIntoView({behavior:"smooth",block:"nearest"});}
+async function checkout(){
+ if(!token){toggleAccount();$("accountStatus").textContent="Please log in before checkout.";return;}
+ try{
+  const items=cartData?.items||[];if(!items.length){alert("Your cart is empty.");return;}
+  await api("/orders",{method:"POST",body:JSON.stringify({items:items.map(i=>({product_id:Number(i.product_id),quantity:Number(i.quantity)}))})});
+  alert("Order placed successfully.");await refreshCart();await loadProducts();await showOrders();
+ }catch(e){alert("Checkout failed: "+e.message);}
+}
+async function showOrders(){
+ hidePanels();$("ordersPanel").classList.add("show");$("ordersContent").innerHTML='<div class="notice">Loading orders...</div>';
+ if(!token){$("ordersContent").innerHTML='<div class="empty">Please log in to view your orders.</div>';return;}
+ try{
+  const d=await api("/my-orders");const orders=Array.isArray(d)?d:(d.items||d.orders||d.results||[]);
+  if(!orders.length){$("ordersContent").innerHTML='<div class="empty">No orders yet.</div>';return;}
+  $("ordersContent").innerHTML=orders.map(o=>`<div class="cartrow"><div><b>Order #${esc(o.order_id??o.id)}</b><div class="muted">${esc(o.created_at||o.order_date||"")}</div></div><b>${esc(o.status||"placed")}</b><strong>${money(o.total_amount||o.total||0)}</strong></div>`).join("");
+ }catch(e){$("ordersContent").innerHTML='<div class="notice error">'+esc(e.message)+'</div>';}
+}
+$("searchInput").addEventListener("input",applyFilters);
+async function startApp(){
+ updateAccountUI();
+ await loadProducts();
+ if(token){await loadMe();await refreshCart();}
+ else{cartData={items:[],total_items:0,total_amount:0};updateCartCount();}
+}
+startApp();
 </script>
 </body>
 </html>

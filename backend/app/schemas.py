@@ -2,7 +2,9 @@ from typing import List, Optional
 from pydantic import BaseModel, ConfigDict, Field
 
 
-# ---------- Customers ----------
+# =========================
+# CUSTOMERS
+# =========================
 class CustomerCreate(BaseModel):
     customer_name: str
     age: Optional[int] = None
@@ -11,10 +13,13 @@ class CustomerCreate(BaseModel):
 
 class Customer(CustomerCreate):
     model_config = ConfigDict(from_attributes=True)
+
     customer_id: int
 
 
-# ---------- Auth ----------
+# =========================
+# AUTHENTICATION
+# =========================
 class SignupRequest(BaseModel):
     customer_name: str
     email: str
@@ -32,7 +37,9 @@ class TokenOut(BaseModel):
     token_type: str = "bearer"
 
 
-# ---------- Products ----------
+# =========================
+# PRODUCTS
+# =========================
 class ProductCreate(BaseModel):
     product_name: str
     category: Optional[str] = None
@@ -42,13 +49,16 @@ class ProductCreate(BaseModel):
 
 class Product(ProductCreate):
     model_config = ConfigDict(from_attributes=True)
+
     product_id: int
 
 
-# ---------- Orders ----------
+# =========================
+# ORDERS
+# =========================
 class OrderItemIn(BaseModel):
     product_id: int
-    quantity: int
+    quantity: int = Field(gt=0)
 
 
 class OrderCreate(BaseModel):
@@ -57,3 +67,29 @@ class OrderCreate(BaseModel):
 
 class OrderStatusUpdate(BaseModel):
     status: str
+
+
+# =========================
+# CART
+# =========================
+class CartItemAdd(BaseModel):
+    product_id: int
+    quantity: int = Field(default=1, gt=0)
+
+
+class CartItemUpdate(BaseModel):
+    quantity: int = Field(gt=0)
+
+
+class CartItemOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    cart_item_id: int
+    product_id: int
+    quantity: int
+
+
+class CartOut(BaseModel):
+    cart_id: int
+    customer_id: int
+    items: List[CartItemOut] = []

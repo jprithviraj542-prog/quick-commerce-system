@@ -11,117 +11,270 @@ from sqlalchemy.orm import Session
 from . import models, schemas, auth, cache, ratelimit
 from .database import Base, engine, get_db
 
-# Creates any missing tables when the server starts
+
+# Create database tables
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="Quick Commerce System")
+app = FastAPI(
+    title="Quick Commerce System",
+    description="Instamart-style Quick Commerce Backend",
+    version="1.0.0"
+)
 
-# Which status can move to which (state machine)
+
+# Order status flow
 ALLOWED_STATUS = {
     "placed": ["packed", "cancelled"],
     "packed": ["out_for_delivery", "cancelled"],
     "out_for_delivery": ["delivered"],
     "delivered": [],
-    "cancelled": [],
+    "cancelled": []
 }
 
 
-def require_admin(current: models.Customer = Depends(auth.get_current_customer)):
+# ---------- ADMIN PERMISSION ----------
+def require_admin(
+    current: models.Customer = Depends(auth.get_current_customer)
+):
     if current.role != "admin":
-        raise HTTPException(status_code=403, detail="admin only")
+        raise HTTPException(status_code=403, detail="Admin only")
     return current
 
 
+# ---------- CART HELPER ----------
+def get_or_create_cart(
+    db: Session,
+    customer_id: int
+):
+    cart = db.query(models.Cart).filter(
+        models.Cart.customer_id == customer_id
+    ).first()
+
+    if cart is None:
+        cart = models.Cart(customer_id=customer_id)
+        db.add(cart)
+
+        try:
+            db.commit()
+            db.refresh(cart)
+        except IntegrityError:
+            db.rollback()
+            cart = db.query(models.Cart).filter(
+                models.Cart.customer_id == customer_id
+            ).first()
+
+    return cart
+
+
+# ---------- CART RESPONSE HELPER ----------
+def build_cart_response(
+    db: Session,
+    cart: models.Cart
+):
+    items = (
+        db.query(models.CartItem, models.Product)
+        .join(
+            models.Product,
+            models.CartItem.product_id == models.Product.product_id
+        )
+        .filter(models.CartItem.cart_id == cart.cart_id)
+        .all()
+    )
+
+    cart_items = []
+    total_amount = 0
+
+    for cart_item, product in items:
+        line_total = product.price * cart_item.quantity
+        total_amount += line_total
+
+        cart_items.append({
+            "cart_item_id": cart_item.cart_item_id,
+            "product_id": product.product_id,
+            "product_name": product.product_name,
+            "price": product.price,
+            "quantity": cart_item.quantity,
+            "stock": product.stock,
+            "line_total": round(line_total, 2)
+        })
+
+    return {
+        "cart_id": cart.cart_id,
+        "customer_id": cart.customer_id,
+        "items": cart_items,
+        "total_items": sum(item["quantity"] for item in cart_items),
+        "total_amount": round(total_amount, 2)
+    }
+
+
+# ---------- HOME ----------
 @app.get("/")
 def root():
-    return {"message": "Quick Commerce API is running"}
+    return {
+        "message": "Quick Commerce API is running",
+        "status": "success"
+    }
 
 
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    return {"status": "healthy"}
 
 
-# ---------- Web page ----------
+# ---------- FRONTEND ----------
 @app.get("/app", include_in_schema=False)
 def web_page():
-    # frontend/index.html sits in the main project folder, next to the backend folder
-    return FileResponse(Path(__file__).resolve().parents[2] / "frontend" / "index.html")
+    html_file = (
+        Path(__file__).resolve().parents[2]
+        / "frontend"
+        / "index.html"
+    )
+
+    if not html_file.is_file():
+        raise HTTPException(
+            status_code=404,
+            detail=f"Frontend file not found: {html_file}"
+        )
+
+    return FileResponse(html_file, media_type="text/html")
 
 
-# ---------- Customers (admin only) ----------
+# ---------- CUSTOMERS ----------
 @app.get("/customers", response_model=List[schemas.Customer])
 def get_customers(
     db: Session = Depends(get_db),
-    admin: models.Customer = Depends(require_admin),
+    admin: models.Customer = Depends(require_admin)
 ):
     return db.query(models.Customer).all()
+@app.get("/app", include_in_schema=False)
+def serve_quickkart():
+    html_file = (
+        Path(__file__).resolve().parents[2]
+        / "frontend"
+        / "index.html"
+    )
+
+    if not html_file.is_file():
+        raise HTTPException(
+            status_code=404,
+            detail=f"Frontend missing: {html_file}"
+        )
+
+    return FileResponse(
+        str(html_file),
+        media_type="text/html",
+        headers={"Cache-Control": "no-store"}
+    )
 
 
-# ---------- Auth ----------
-@app.post("/signup", response_model=schemas.Customer, status_code=201)
-def signup(data: schemas.SignupRequest, db: Session = Depends(get_db)):
+# ---------- SIGNUP ----------
+@app.post(
+    "/signup",
+    response_model=schemas.Customer,
+    status_code=201
+)
+def signup(
+    data: schemas.SignupRequest,
+    db: Session = Depends(get_db)
+):
     existing = db.query(models.Customer).filter(
         models.Customer.email == data.email
     ).first()
+
     if existing:
-        raise HTTPException(status_code=400, detail="email already exists")
+        raise HTTPException(
+            status_code=400,
+            detail="Email already exists"
+        )
 
     customer = models.Customer(
         customer_name=data.customer_name,
         email=data.email,
         age=data.age,
         password_hash=auth.hash_password(data.password),
-        role="customer",
+        role="customer"
     )
+
     db.add(customer)
+
     try:
         db.commit()
     except IntegrityError:
         db.rollback()
-        raise HTTPException(status_code=400, detail="email already exists")
+        raise HTTPException(
+            status_code=400,
+            detail="Email already exists"
+        )
+
     db.refresh(customer)
     return customer
 
 
+# ---------- LOGIN ----------
 @app.post("/login", response_model=schemas.TokenOut)
-def login(data: schemas.LoginRequest, request: Request, db: Session = Depends(get_db)):
-    # Rate limit: 5 tries per minute for one email from one device
+def login(
+    data: schemas.LoginRequest,
+    request: Request,
+    db: Session = Depends(get_db)
+):
     ip = request.client.host if request.client else "unknown"
-    allowed, wait = ratelimit.check(f"login:{ip}:{data.email}", limit=5, window=60)
+
+    allowed, wait = ratelimit.check(
+        f"login:{ip}:{data.email}",
+        limit=5,
+        window=60
+    )
+
     if not allowed:
         raise HTTPException(
             status_code=429,
-            detail=f"too many attempts, try again in {wait} seconds",
-            headers={"Retry-After": str(wait)},
+            detail=f"Too many attempts. Try again in {wait} seconds",
+            headers={"Retry-After": str(wait)}
         )
 
     customer = db.query(models.Customer).filter(
         models.Customer.email == data.email
     ).first()
+
     if (
         customer is None
         or customer.password_hash is None
-        or not auth.verify_password(data.password, customer.password_hash)
+        or not auth.verify_password(
+            data.password,
+            customer.password_hash
+        )
     ):
-        raise HTTPException(status_code=401, detail="wrong email or password")
+        raise HTTPException(
+            status_code=401,
+            detail="Wrong email or password"
+        )
 
-    token = auth.create_token(customer.customer_id, customer.role)
-    return {"access_token": token, "token_type": "bearer"}
+    token = auth.create_token(
+        customer.customer_id,
+        customer.role
+    )
+
+    return {
+        "access_token": token,
+        "token_type": "bearer"
+    }
 
 
+# ---------- CURRENT CUSTOMER ----------
 @app.get("/me", response_model=schemas.Customer)
-def me(current: models.Customer = Depends(auth.get_current_customer)):
+def me(
+    current: models.Customer = Depends(auth.get_current_customer)
+):
     return current
 
 
-# ---------- Products (with cache) ----------
+# ---------- GET PRODUCTS ----------
 @app.get("/products", response_model=List[schemas.Product])
 def get_products(
     response: Response,
     page: int = 1,
     limit: int = 10,
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db)
 ):
     page = max(page, 1)
     limit = min(max(limit, 1), 50)
@@ -130,9 +283,12 @@ def get_products(
     key = f"products:{page}:{limit}"
 
     cached = cache.get(key)
+
     if cached is not None:
         response.headers["X-Cache"] = "HIT"
-        response.headers["X-Time-ms"] = f"{(time.perf_counter() - start) * 1000:.3f}"
+        response.headers["X-Time-ms"] = str(
+            (time.perf_counter() - start) * 1000
+        )
         return cached
 
     rows = (
@@ -142,35 +298,56 @@ def get_products(
         .limit(limit)
         .all()
     )
-    data = [schemas.Product.model_validate(r).model_dump() for r in rows]
+
+    data = [
+        schemas.Product.model_validate(row).model_dump()
+        for row in rows
+    ]
+
     cache.set(key, data, ttl=30)
 
     response.headers["X-Cache"] = "MISS"
-    response.headers["X-Time-ms"] = f"{(time.perf_counter() - start) * 1000:.3f}"
+    response.headers["X-Time-ms"] = str(
+        (time.perf_counter() - start) * 1000
+    )
+
     return data
 
 
+# ---------- SEARCH PRODUCTS ----------
 @app.get("/products/search", response_model=List[schemas.Product])
 def search_products(
     q: str,
     page: int = 1,
     limit: int = 10,
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db)
 ):
-    # Prefix search: finds products whose name STARTS with q (not case sensitive)
     q = q.strip()
+
     if not q:
-        raise HTTPException(status_code=400, detail="q is required")
+        raise HTTPException(
+            status_code=400,
+            detail="Search query is required"
+        )
 
     page = max(page, 1)
     limit = min(max(limit, 1), 50)
 
-    # Escape the special characters so a user cannot break the pattern
-    safe = q.lower().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    safe = (
+        q.lower()
+        .replace("\\", "\\\\")
+        .replace("%", "\\%")
+        .replace("_", "\\_")
+    )
 
     return (
         db.query(models.Product)
-        .filter(func.lower(models.Product.product_name).like(safe + "%", escape="\\"))
+        .filter(
+            func.lower(models.Product.product_name).like(
+                safe + "%",
+                escape="\\"
+            )
+        )
         .order_by(models.Product.product_id)
         .offset((page - 1) * limit)
         .limit(limit)
@@ -178,158 +355,431 @@ def search_products(
     )
 
 
+# ---------- ADD PRODUCT (ADMIN) ----------
 @app.post("/products", response_model=schemas.Product)
 def create_product(
     product: schemas.ProductCreate,
     db: Session = Depends(get_db),
-    admin: models.Customer = Depends(require_admin),
+    admin: models.Customer = Depends(require_admin)
 ):
     new_product = models.Product(**product.model_dump())
+
     db.add(new_product)
     db.commit()
     db.refresh(new_product)
-    cache.clear()  # list changed, remove the saved answers
+
+    cache.clear()
+
     return new_product
 
 
-# ---------- Orders (login required) ----------
+# ==========================================
+# PERSISTENT SHOPPING CART
+# ==========================================
+
+# ---------- GET CART ----------
+@app.get("/cart")
+def get_cart(
+    db: Session = Depends(get_db),
+    current: models.Customer = Depends(auth.get_current_customer)
+):
+    cart = get_or_create_cart(db, current.customer_id)
+
+    return build_cart_response(db, cart)
+
+
+# ---------- ADD ITEM TO CART ----------
+@app.post("/cart/items", status_code=201)
+def add_cart_item(
+    data: schemas.CartItemAdd,
+    db: Session = Depends(get_db),
+    current: models.Customer = Depends(auth.get_current_customer)
+):
+    try:
+        product = db.query(models.Product).filter(
+            models.Product.product_id == data.product_id
+        ).first()
+
+        if product is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Product not found"
+            )
+
+        cart = get_or_create_cart(db, current.customer_id)
+
+        cart_item = db.query(models.CartItem).filter(
+            models.CartItem.cart_id == cart.cart_id,
+            models.CartItem.product_id == data.product_id
+        ).first()
+
+        new_quantity = data.quantity
+
+        if cart_item:
+            new_quantity += cart_item.quantity
+
+        if new_quantity > product.stock:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Only {product.stock} units available"
+            )
+
+        if cart_item:
+            cart_item.quantity = new_quantity
+        else:
+            cart_item = models.CartItem(
+                cart_id=cart.cart_id,
+                product_id=data.product_id,
+                quantity=data.quantity
+            )
+            db.add(cart_item)
+
+        db.commit()
+
+        return build_cart_response(db, cart)
+
+    except Exception:
+        db.rollback()
+        raise
+
+
+# ---------- UPDATE CART ITEM ----------
+@app.patch("/cart/items/{cart_item_id}")
+def update_cart_item(
+    cart_item_id: int,
+    data: schemas.CartItemUpdate,
+    db: Session = Depends(get_db),
+    current: models.Customer = Depends(auth.get_current_customer)
+):
+    cart = db.query(models.Cart).filter(
+        models.Cart.customer_id == current.customer_id
+    ).first()
+
+    if cart is None:
+        raise HTTPException(status_code=404, detail="Cart not found")
+
+    cart_item = db.query(models.CartItem).filter(
+        models.CartItem.cart_item_id == cart_item_id,
+        models.CartItem.cart_id == cart.cart_id
+    ).first()
+
+    if cart_item is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Cart item not found"
+        )
+
+    product = db.query(models.Product).filter(
+        models.Product.product_id == cart_item.product_id
+    ).first()
+
+    if product is None:
+        raise HTTPException(status_code=404, detail="Product not found")
+
+    if data.quantity > product.stock:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Only {product.stock} units available"
+        )
+
+    cart_item.quantity = data.quantity
+
+    db.commit()
+
+    return build_cart_response(db, cart)
+
+
+# ---------- REMOVE CART ITEM ----------
+@app.delete("/cart/items/{cart_item_id}")
+def remove_cart_item(
+    cart_item_id: int,
+    db: Session = Depends(get_db),
+    current: models.Customer = Depends(auth.get_current_customer)
+):
+    cart = db.query(models.Cart).filter(
+        models.Cart.customer_id == current.customer_id
+    ).first()
+
+    if cart is None:
+        raise HTTPException(status_code=404, detail="Cart not found")
+
+    cart_item = db.query(models.CartItem).filter(
+        models.CartItem.cart_item_id == cart_item_id,
+        models.CartItem.cart_id == cart.cart_id
+    ).first()
+
+    if cart_item is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Cart item not found"
+        )
+
+    db.delete(cart_item)
+    db.commit()
+
+    return build_cart_response(db, cart)
+
+
+# ---------- CLEAR CART ----------
+@app.delete("/cart")
+def clear_cart(
+    db: Session = Depends(get_db),
+    current: models.Customer = Depends(auth.get_current_customer)
+):
+    cart = db.query(models.Cart).filter(
+        models.Cart.customer_id == current.customer_id
+    ).first()
+
+    if cart is None:
+        return {
+            "message": "Cart is already empty",
+            "items": []
+        }
+
+    db.query(models.CartItem).filter(
+        models.CartItem.cart_id == cart.cart_id
+    ).delete(synchronize_session=False)
+
+    db.commit()
+
+    return build_cart_response(db, cart)
+
+
+# ==========================================
+# ORDERS
+# ==========================================
+
+# ---------- CREATE ORDER ----------
 @app.post("/orders", status_code=201)
 def create_order(
     data: schemas.OrderCreate,
     db: Session = Depends(get_db),
-    current: models.Customer = Depends(auth.get_current_customer),
+    current: models.Customer = Depends(auth.get_current_customer)
 ):
-    # Rate limit: 10 orders per minute for one user
     allowed, wait = ratelimit.check(
-        f"order:{current.customer_id}", limit=10, window=60
+        f"order:{current.customer_id}",
+        limit=10,
+        window=60
     )
+
     if not allowed:
         raise HTTPException(
             status_code=429,
-            detail=f"too many orders, try again in {wait} seconds",
-            headers={"Retry-After": str(wait)},
+            detail=f"Too many orders. Try again in {wait} seconds",
+            headers={"Retry-After": str(wait)}
         )
 
-    order = models.Order(customer_id=current.customer_id)
-    db.add(order)
-    db.flush()  # gives order_id, nothing is saved yet
-
-    for item in data.items:
-        if item.quantity <= 0:
-            raise HTTPException(status_code=400, detail="quantity must be positive")
-
-        product = (
-            db.query(models.Product)
-            .filter(models.Product.product_id == item.product_id)
-            .with_for_update()
-            .first()
+    if not data.items:
+        raise HTTPException(
+            status_code=400,
+            detail="Order must contain at least one item"
         )
-        if product is None:
-            raise HTTPException(status_code=404, detail="product not found")
-        if product.stock < item.quantity:
-            raise HTTPException(status_code=400, detail="not enough stock")
 
-        product.stock -= item.quantity
-        db.add(models.OrderItem(
-            order_id=order.order_id,
-            product_id=item.product_id,
-            quantity=item.quantity,
-        ))
+    try:
+        order = models.Order(
+            customer_id=current.customer_id
+        )
 
-    db.commit()  # everything is saved here, together
-    cache.clear()  # stock changed, remove the saved answers
-    return {"order_id": order.order_id}
+        db.add(order)
+        db.flush()
+
+        for item in data.items:
+
+            if item.quantity <= 0:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Quantity must be positive"
+                )
+
+            product = (
+                db.query(models.Product)
+                .filter(
+                    models.Product.product_id == item.product_id
+                )
+                .with_for_update()
+                .first()
+            )
+
+            if product is None:
+                raise HTTPException(
+                    status_code=404,
+                    detail="Product not found"
+                )
+
+            if product.stock < item.quantity:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"Not enough stock for {product.product_name}"
+                )
+
+            product.stock -= item.quantity
+
+            order_item = models.OrderItem(
+                order_id=order.order_id,
+                product_id=item.product_id,
+                quantity=item.quantity
+            )
+
+            db.add(order_item)
+
+        # Clear this customer's cart in the same transaction
+        cart = db.query(models.Cart).filter(
+            models.Cart.customer_id == current.customer_id
+        ).first()
+
+        if cart:
+            db.query(models.CartItem).filter(
+                models.CartItem.cart_id == cart.cart_id
+            ).delete(synchronize_session=False)
+
+        db.commit()
+        db.refresh(order)
+
+        cache.clear()
+
+        return {"order_id": order.order_id}
+
+    except Exception:
+        db.rollback()
+        raise
 
 
+# ---------- MY ORDERS ----------
 @app.get("/my-orders")
 def my_orders(
     db: Session = Depends(get_db),
-    current: models.Customer = Depends(auth.get_current_customer),
+    current: models.Customer = Depends(auth.get_current_customer)
 ):
     orders = (
         db.query(models.Order)
-        .filter(models.Order.customer_id == current.customer_id)
+        .filter(
+            models.Order.customer_id == current.customer_id
+        )
         .order_by(models.Order.order_id.desc())
         .all()
     )
+
     return [
-        {"order_id": o.order_id, "status": o.status, "created_at": o.created_at}
-        for o in orders
+        {
+            "order_id": order.order_id,
+            "status": order.status,
+            "created_at": order.created_at
+        }
+        for order in orders
     ]
 
 
+# ---------- ORDER DETAILS ----------
 @app.get("/orders/{order_id}")
 def get_order(
     order_id: int,
     db: Session = Depends(get_db),
-    current: models.Customer = Depends(auth.get_current_customer),
+    current: models.Customer = Depends(auth.get_current_customer)
 ):
     order = db.query(models.Order).filter(
         models.Order.order_id == order_id
     ).first()
-    if order is None:
-        raise HTTPException(status_code=404, detail="order not found")
 
-    # Own order only, admin can see all
-    if order.customer_id != current.customer_id and current.role != "admin":
-        raise HTTPException(status_code=403, detail="not allowed")
+    if order is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Order not found"
+        )
+
+    if (
+        order.customer_id != current.customer_id
+        and current.role != "admin"
+    ):
+        raise HTTPException(
+            status_code=403,
+            detail="Not allowed"
+        )
 
     items = db.query(models.OrderItem).filter(
         models.OrderItem.order_id == order_id
     ).all()
+
     return {
         "order_id": order.order_id,
         "customer_id": order.customer_id,
         "status": order.status,
         "items": [
-            {"product_id": i.product_id, "quantity": i.quantity} for i in items
-        ],
+            {
+                "product_id": item.product_id,
+                "quantity": item.quantity
+            }
+            for item in items
+        ]
     }
 
 
+# ---------- UPDATE ORDER STATUS (ADMIN) ----------
 @app.patch("/orders/{order_id}/status")
 def update_order_status(
     order_id: int,
     data: schemas.OrderStatusUpdate,
     db: Session = Depends(get_db),
-    admin: models.Customer = Depends(require_admin),
+    admin: models.Customer = Depends(require_admin)
 ):
-    order = (
-        db.query(models.Order)
-        .filter(models.Order.order_id == order_id)
-        .with_for_update()
-        .first()
-    )
-    if order is None:
-        raise HTTPException(status_code=404, detail="order not found")
-
-    current_status = order.status or "placed"
-    new_status = data.status
-
-    if new_status not in ALLOWED_STATUS:
-        raise HTTPException(status_code=400, detail="unknown status")
-    if new_status not in ALLOWED_STATUS[current_status]:
-        raise HTTPException(
-            status_code=400,
-            detail=f"cannot change from {current_status} to {new_status}",
+    try:
+        order = (
+            db.query(models.Order)
+            .filter(models.Order.order_id == order_id)
+            .with_for_update()
+            .first()
         )
 
-    # Cancelled order: give the stock back (same transaction)
-    if new_status == "cancelled":
-        items = db.query(models.OrderItem).filter(
-            models.OrderItem.order_id == order_id
-        ).all()
-        for i in items:
-            product = (
-                db.query(models.Product)
-                .filter(models.Product.product_id == i.product_id)
-                .with_for_update()
-                .first()
+        if order is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Order not found"
             )
-            if product is not None:
-                product.stock += i.quantity
 
-    order.status = new_status
-    db.commit()
-    cache.clear()
-    return {"order_id": order.order_id, "status": order.status}
+        current_status = order.status or "placed"
+        new_status = data.status
+
+        if new_status not in ALLOWED_STATUS:
+            raise HTTPException(
+                status_code=400,
+                detail="Unknown status"
+            )
+
+        if new_status not in ALLOWED_STATUS[current_status]:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Cannot change from {current_status} to {new_status}"
+            )
+
+        # Return stock if order is cancelled
+        if new_status == "cancelled":
+
+            items = db.query(models.OrderItem).filter(
+                models.OrderItem.order_id == order_id
+            ).all()
+
+            for item in items:
+                product = (
+                    db.query(models.Product)
+                    .filter(
+                        models.Product.product_id == item.product_id
+                    )
+                    .with_for_update()
+                    .first()
+                )
+
+                if product is not None:
+                    product.stock += item.quantity
+
+        order.status = new_status
+
+        db.commit()
+        cache.clear()
+
+        return {
+            "order_id": order.order_id,
+            "status": order.status
+        }
+
+    except Exception:
+        db.rollback()
+        raise
